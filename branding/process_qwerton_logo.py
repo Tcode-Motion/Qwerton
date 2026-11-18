@@ -18,9 +18,11 @@ import os
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 
-SOURCE_IMAGE = r"02-MY-KEYBOARD\Gemini_Generated_Image_or2hndor2hndor2h-clean.png"
-ICONS_DEST_DIR = r"02-MY-KEYBOARD\pixelboard-patches\patches\src\main\resources\icons"
-BRANDING_ICONS_DIR = r"02-MY-KEYBOARD\branding\app_icons"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+SOURCE_IMAGE = os.path.join(REPO_ROOT, "Gemini_Generated_Image_or2hndor2hndor2h-clean.png")
+ICONS_DEST_DIR = os.path.join(REPO_ROOT, "pixelboard-patches", "patches", "src", "main", "resources", "icons")
+BRANDING_ICONS_DIR = os.path.join(REPO_ROOT, "branding", "app_icons")
 
 # Target densities for 108dp adaptive mipmaps
 ADAPTIVE_DENSITIES = {
@@ -87,15 +89,15 @@ def process_icons():
     emblem_trans = Image.fromarray(emblem_arr)
 
     # Function to compose adaptive icon canvas of size S x S
-    # Target scale: emblem takes 60% of total canvas (well inside 66.7% safe zone)
+    # Target scale: emblem takes ~38.5% of total canvas (matching PixelBoard's exact safe-zone proportion)
     def compose_adaptive_icon(size, transparent=False):
         if transparent:
             canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         else:
             canvas = Image.new("RGBA", (size, size), bg_rgba)
 
-        # Scale emblem so its max dimension is 60% of canvas size
-        target_dim = int(size * 0.60)
+        # Scale emblem so its max dimension is 38.5% of canvas size
+        target_dim = int(size * 0.385)
         scale = target_dim / max(emblem_w, emblem_h)
         new_w = int(emblem_crop.width * scale)
         new_h = int(emblem_crop.height * scale)

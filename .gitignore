@@ -25,3 +25,9 @@ input/splits*/
 
 # Scratch directory
 scratch/
+
+tools/patcher.jar
+*.class
+__pycache__/
+
+

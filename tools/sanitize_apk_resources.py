@@ -116,10 +116,11 @@ def sanitize_apk(target_apk, input_apk, keystore_path, ks_alias="qwerton", ks_pa
     dynamic_paths = resolve_target_resource_paths(input_apk, aapt2)
     all_preserved_patterns = PRESERVED_XML_PATTERNS | dynamic_paths
 
-    print(f"🔍 Checking {target_apk} against {input_apk} for stock XML restoration...")
+    print(f"🔍 Checking {target_apk} against {input_apk} for stock XML restoration and split assets...")
     entries_to_restore = {}
     with zipfile.ZipFile(input_apk, 'r') as zin, zipfile.ZipFile(target_apk, 'r') as zout:
         in_names = set(zin.namelist())
+        out_names = set(zout.namelist())
         for name in zout.namelist():
             if name.endswith('.xml'):
                 # Always preserve newly added PixelBoard XML resources
@@ -141,20 +142,49 @@ def sanitize_apk(target_apk, input_apk, keystore_path, ks_alias="qwerton", ks_pa
                 if out_data != in_data:
                     entries_to_restore[name] = in_data
 
-    if not entries_to_restore:
-        print("✅ All stock XML resources in APK are already pristine.")
+    # Check for split APK resources (e.g. split_config.xhdpi.apk)
+    split_entries_to_inject = {}
+    input_dir = os.path.dirname(os.path.abspath(input_apk))
+    candidate_split_dirs = [
+        os.path.join(input_dir, 'splits'),
+        input_dir
+    ]
+    split_apks = []
+    for sdir in candidate_split_dirs:
+        if os.path.isdir(sdir):
+            split_apks.extend(glob.glob(os.path.join(sdir, '*.apk')))
+    
+    # Remove self and input_apk from candidates
+    split_apks = [os.path.abspath(p) for p in split_apks if os.path.abspath(p) not in (os.path.abspath(input_apk), os.path.abspath(target_apk))]
+
+    for split_path in sorted(set(split_apks)):
+        try:
+            with zipfile.ZipFile(split_path, 'r') as zsplit:
+                for item in zsplit.infolist():
+                    if item.filename.startswith('res/') and item.filename not in out_names:
+                        split_entries_to_inject[item.filename] = zsplit.read(item.filename)
+        except Exception as e:
+            print(f"⚠️ Warning: Could not inspect split APK {split_path}: {e}")
+
+    if not entries_to_restore and not split_entries_to_inject:
+        print("✅ All stock XML resources and split assets in APK are already pristine.")
         return
 
-    print(f"🔧 Restoring {len(entries_to_restore)} pristine stock XML resource(s) from input APK...")
+    print(f"🔧 Restoring {len(entries_to_restore)} pristine stock XML resource(s) and injecting {len(split_entries_to_inject)} split asset(s)...")
     temp_apk = target_apk + ".tmp.apk"
     aligned_apk = target_apk + ".aligned.apk"
 
     with zipfile.ZipFile(target_apk, 'r') as zout, zipfile.ZipFile(temp_apk, 'w') as znew:
         for item in zout.infolist():
+            if item.filename.startswith('assets/dexopt/baseline.prof'):
+                continue
             if item.filename in entries_to_restore:
                 znew.writestr(item, entries_to_restore[item.filename])
             else:
                 znew.writestr(item, zout.read(item.filename))
+
+        for filename, data in split_entries_to_inject.items():
+            znew.writestr(filename, data)
 
     zipalign = find_sdk_tool('zipalign')
     apksigner = find_sdk_tool('apksigner')
