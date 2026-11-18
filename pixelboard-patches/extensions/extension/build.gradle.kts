@@ -38,10 +38,15 @@ private fun escapeXmlText(value: String): String = value
     .replace("&", "&amp;")
     .replace("<", "&lt;")
     .replace(">", "&gt;")
+    .replace("\\'", "'")
+    .replace("'", "\\'")
+    .replace("\\\"", "\"")
+    .replace("\"", "\\\"")
 
 private fun decodeAndroidEscapes(value: String): String = value
     .replace("\\n", "\n")
     .replace("\\'", "'")
+    .replace("\\\"", "\"")
     .replace("\\?", "?")
 
 private fun escapeJavaString(value: String): String = decodeAndroidEscapes(value)

@@ -1020,7 +1020,7 @@
     <string name="gboard_patches_spacebar_label_title">
         <translation locale="en">Show Space key label</translation>
         <translation locale="es">Mostrar etiqueta de barra espaciadora</translation>
-        <translation locale="fr">Afficher l'étiquette de la barre d'espace</translation>
+        <translation locale="fr">Afficher l\'étiquette de la barre d\'espace</translation>
         <translation locale="de">Beschriftung der Leertaste anzeigen</translation>
         <translation locale="it">Mostra etichetta barra spaziatrice</translation>
         <translation locale="pt">Mostrar rótulo da barra de espaço</translation>
@@ -1032,23 +1032,23 @@
         <translation locale="ar">إظهار تسمية مفتاح المسافة</translation>
     </string>
     <string name="gboard_patches_spacebar_label_summary">
-        <translation locale="en">Display "Space" label on the spacebar button (otherwise blank)</translation>
-        <translation locale="es">Mostrar la etiqueta "Espacio" en la barra espaciadora (o en blanco)</translation>
-        <translation locale="fr">Afficher l'étiquette « Espace » sur la barre d'espace (sinon vide)</translation>
+        <translation locale="en">Display \"Space\" label on the spacebar button (otherwise blank)</translation>
+        <translation locale="es">Mostrar la etiqueta \"Espacio\" en la barra espaciadora (o en blanco)</translation>
+        <translation locale="fr">Afficher l\'étiquette « Espace » sur la barre d\'espace (sinon vide)</translation>
         <translation locale="de">Beschriftung „Leertaste“ auf der Leertaste anzeigen (sonst leer)</translation>
-        <translation locale="it">Mostra l'etichetta "Spazio" sulla barra spaziatrice (altrimenti vuota)</translation>
-        <translation locale="pt">Exibir rótulo "Espaço" na barra de espaço (caso contrário em branco)</translation>
+        <translation locale="it">Mostra l\'etichetta \"Spazio\" sulla barra spaziatrice (altrimenti vuota)</translation>
+        <translation locale="pt">Exibir rótulo \"Espaço\" na barra de espaço (caso contrário em branco)</translation>
         <translation locale="ru">Отображать надпись «Пробел» на клавише пробела (иначе пусто)</translation>
-        <translation locale="hi">स्पेसबार बटन पर "Space" लेबल दिखाएं (अन्यथा खाली)</translation>
+        <translation locale="hi">स्पेसबार बटन पर \"Space\" लेबल दिखाएं (अन्यथा खाली)</translation>
         <translation locale="ja">スペースバーに「Space」ラベルを表示します（オフの場合は空白）</translation>
-        <translation locale="ko">스페이스바에 "Space" 라벨을 표시합니다 (꺼지면 비어 있음)</translation>
+        <translation locale="ko">스페이스바에 \"Space\" 라벨을 표시합니다 (꺼지면 비어 있음)</translation>
         <translation locale="zh">在空格键上显示“Space”标签（关闭时为空白）</translation>
-        <translation locale="ar">عرض تسمية "مسافة" على شريط المسافة (وإلا تكون فارغة)</translation>
+        <translation locale="ar">عرض تسمية \"مسافة\" على شريط المسافة (وإلا تكون فارغة)</translation>
     </string>
     <string name="gboard_patches_spacebar_long_press_language_title">
         <translation locale="en">Spacebar long-press language switcher</translation>
         <translation locale="es">Cambiar idioma al mantener presionada la barra espaciadora</translation>
-        <translation locale="fr">Changement de langue par appui long sur la barre d'espace</translation>
+        <translation locale="fr">Changement de langue par appui long sur la barre d\'espace</translation>
         <translation locale="de">Sprachauswahl durch langes Drücken der Leertaste</translation>
         <translation locale="it">Cambio lingua con pressione prolungata della barra spaziatrice</translation>
         <translation locale="pt">Troca de idioma ao manter a barra de espaço pressionada</translation>
@@ -1062,7 +1062,7 @@
     <string name="gboard_patches_spacebar_long_press_language_summary">
         <translation locale="en">Press and hold the spacebar to switch or download languages</translation>
         <translation locale="es">Mantenga presionada la barra espaciadora para cambiar o descargar idiomas</translation>
-        <translation locale="fr">Appuyez longuement sur la barre d'espace pour changer ou télécharger des langues</translation>
+        <translation locale="fr">Appuyez longuement sur la barre d\'espace pour changer ou télécharger des langues</translation>
         <translation locale="de">Leertaste gedrückt halten, um Sprachen zu wechseln oder herunterzuladen</translation>
         <translation locale="it">Tieni premuta la barra spaziatrice per cambiare o scaricare lingue</translation>
         <translation locale="pt">Pressione e segure a barra de espaço para alternar ou baixar idiomas</translation>
