@@ -11,7 +11,7 @@ public final class QwertonPrivacyConfig {
     public static final String CONTACT_EMAIL = "tcodemotion@gmail.com";
 
     // TODO: Waiting for user to provide the live Privacy Policy URL.
-    public static final String PRIVACY_POLICY_URL = "TODO_PRIVACY_POLICY_URL";
+    public static final String PRIVACY_POLICY_URL = "https://qwerton-keyboard.web.app/privacy-policy";
 
     private QwertonPrivacyConfig() {}
 }

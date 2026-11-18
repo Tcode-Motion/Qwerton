@@ -84,7 +84,7 @@ android {
         buildConfigField("String", "PATCH_VERSION", "\"${project.version}\"")
         buildConfigField("String", "DEVELOPER_NAME", "\"T Code Motion\"")
         buildConfigField("String", "CONTACT_EMAIL", "\"tcodemotion@gmail.com\"")
-        buildConfigField("String", "PRIVACY_POLICY_URL", "\"TODO_PRIVACY_POLICY_URL\"")
+        buildConfigField("String", "PRIVACY_POLICY_URL", "\"https://qwerton-keyboard.web.app/privacy-policy\"")
     }
 
     sourceSets.named("main") {
