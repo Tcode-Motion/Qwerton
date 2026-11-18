@@ -178,6 +178,8 @@ def sanitize_apk(target_apk, input_apk, keystore_path, ks_alias="qwerton", ks_pa
         for item in zout.infolist():
             if item.filename.startswith('assets/dexopt/baseline.prof'):
                 continue
+            if item.filename.endswith('.so'):
+                item.compress_type = zipfile.ZIP_STORED
             if item.filename in entries_to_restore:
                 znew.writestr(item, entries_to_restore[item.filename])
             else:

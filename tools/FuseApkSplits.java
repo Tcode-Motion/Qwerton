@@ -25,7 +25,13 @@ public final class FuseApkSplits {
             ApkModule baseModule = ApkModule.loadApkFile(baseFile);
 
             if (splitsDir.isDirectory()) {
-                File[] splits = splitsDir.listFiles((dir, name) -> name.endsWith(".apk"));
+                // Focus on split_config APKs (density drawables, language assets, keycaps)
+                // and skip feature splits with deflated native libs to ensure extractNativeLibs="false" compliance
+                File[] splits = splitsDir.listFiles((dir, name) -> name.startsWith("split_config.") && name.endsWith(".apk"));
+                if (splits == null || splits.length == 0) {
+                    // Fallback to all split config files
+                    splits = splitsDir.listFiles((dir, name) -> name.contains("config") && name.endsWith(".apk"));
+                }
                 if (splits != null && splits.length > 0) {
                     Arrays.sort(splits);
                     for (File splitFile : splits) {
