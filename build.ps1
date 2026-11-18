@@ -173,6 +173,23 @@ if (-not (Test-Path $InputApk)) {
     exit 0
 }
 
+# 6b. Automatically Fuse Split APK Resources if present
+$SplitsDir = "input\splits"
+$FusedApk = "input\fused_gboard.apk"
+if ((Test-Path $SplitsDir) -and (Get-ChildItem "$SplitsDir\*.apk" -ErrorAction SilentlyContinue)) {
+    Write-Host "`n=== Pre-Fusing Split APK Resources (Density drawables & Shift key) ===" -ForegroundColor Yellow
+    if (-not (Test-Path "tools\com\keyboard\qwerton\tools\FuseApkSplits.class")) {
+        Write-Host "Compiling FuseApkSplits..." -ForegroundColor White
+        & javac -encoding UTF-8 -cp "tools\patcher.jar" -d tools tools\FuseApkSplits.java
+    }
+    Write-Host "Running FuseApkSplits..." -ForegroundColor White
+    & $JavaBin -cp "tools\patcher.jar;tools" com.keyboard.qwerton.tools.FuseApkSplits "$InputApk" "$SplitsDir" "$FusedApk"
+    if ((Test-Path $FusedApk) -and ((Get-Item $FusedApk).Length -gt 1000000)) {
+        Write-Host "[OK] Using unified fused APK: $FusedApk" -ForegroundColor Green
+        $InputApk = $FusedApk
+    }
+}
+
 # 7. Apply Patches
 Write-Host "`n=== Applying Patches to $InputApk ===" -ForegroundColor Yellow
 if (-not (Test-Path "output")) { New-Item -ItemType Directory -Path "output" | Out-Null }

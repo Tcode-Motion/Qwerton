@@ -55,6 +55,8 @@ public class RebrandDex {
         res = res.replace("https://github.com/Akshayykadam",
                           "https://github.com/Tcode-Motion");
         res = res.replace("Akshay Kadam (@Akshayykadam)", "Qwerton Project");
+        res = res.replace("Akshay Kadam", "Qwerton Project");
+        res = res.replace("handle_fallback_inside_sd_stack", "unused_sd_stack_fallback");
 
         // Settings and Updates
         res = res.replace("PixelBoard Settings", "Qwerton Settings");

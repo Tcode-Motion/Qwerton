@@ -104,6 +104,8 @@ def rebrand_mpp(mpp_path, repo_root):
         cmd = ['javac', '-cp', patcher_jar, os.path.join(tools_dir, 'RebrandDex.java')]
         subprocess.check_call(cmd)
 
+    icons_src_dir = os.path.join(repo_root, 'pixelboard-patches', 'patches', 'src', 'main', 'resources', 'icons')
+
     temp_dir = tempfile.mkdtemp()
     temp_mpp = os.path.join(temp_dir, 'patched.mpp')
 
@@ -111,6 +113,15 @@ def rebrand_mpp(mpp_path, repo_root):
         with zipfile.ZipFile(mpp_path, 'r') as zin, zipfile.ZipFile(temp_mpp, 'w', compression=zipfile.ZIP_DEFLATED) as zout:
             for item in zin.infolist():
                 data = zin.read(item.filename)
+
+                # Inject updated 48% icons if matching
+                if item.filename.startswith('icons/'):
+                    rel_icon = item.filename[len('icons/'):]
+                    local_icon_path = os.path.join(icons_src_dir, rel_icon)
+                    if os.path.isfile(local_icon_path):
+                        with open(local_icon_path, 'rb') as f:
+                            data = f.read()
+                        print(f"Updated icon asset in MPP: {item.filename} ({len(data)} bytes)")
 
                 if item.filename in ('classes.dex', 'extensions/pixelboard-patches.rve'):
                     # Write to temp file and run RebrandDex

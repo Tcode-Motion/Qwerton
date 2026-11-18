@@ -23,12 +23,58 @@ public final class GboardRambler1803OfficialSelectionRuntime {
     private GboardRambler1803OfficialSelectionRuntime() {
     }
 
+    private static final java.util.Set<String> SUPPORTED_RAMBLER_LANGUAGES =
+            java.util.Collections.unmodifiableSet(
+                    new java.util.HashSet<String>(java.util.Arrays.asList(
+                            "en", "de", "fr", "it", "ja", "es")));
+
+    public static boolean isCurrentLanguageSupportedByRambler() {
+        try {
+            Context context = resolveContext();
+            if (context == null) {
+                return true;
+            }
+            android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager)
+                            context.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm == null) {
+                return true;
+            }
+            android.view.inputmethod.InputMethodSubtype subtype = imm.getCurrentInputMethodSubtype();
+            if (subtype == null) {
+                return true;
+            }
+            String langTag = null;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                langTag = subtype.getLanguageTag();
+            }
+            if (langTag == null || langTag.isEmpty()) {
+                langTag = subtype.getLocale();
+            }
+            if (langTag == null || langTag.isEmpty()) {
+                return true;
+            }
+            String lang = langTag.toLowerCase(java.util.Locale.US);
+            if (lang.contains("-")) {
+                lang = lang.split("-")[0];
+            } else if (lang.contains("_")) {
+                lang = lang.split("_")[0];
+            }
+            return SUPPORTED_RAMBLER_LANGUAGES.contains(lang);
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
+
     public static boolean shouldEnableAgenticDictation() {
         if (isDefaultSelectionSuppressed()) {
             return false;
         }
         if (isVoiceSettingsScopeActive()) {
             return true;
+        }
+        if (!isCurrentLanguageSupportedByRambler()) {
+            return false;
         }
         Boolean selected = officialRamblerSelected;
         if (selected == null) {

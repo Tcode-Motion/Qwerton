@@ -149,9 +149,9 @@ public final class GboardPatchesSettingsActivity extends Activity
     private static final int TOOLBAR_HEIGHT_DP = 56;
     private static final int NO_SCROLL_POSITION_REQUESTED = -1;
     private static final String TOOLBAR_TITLE_PATCHES = "Patches";
-    private static final String ABOUT_AUTHOR_URL = "https://github.com/Akshayykadam";
+    private static final String ABOUT_AUTHOR_URL = "https://github.com/Tcode-Motion";
     private static final String ABOUT_PATCH_REPOSITORY_URL =
-            "https://github.com/Akshayykadam/PixelBoard";
+            "https://github.com/Tcode-Motion/Qwerton";
     private static final String DOCUMENT_TYPE_FALLBACK = "text/plain";
     private static final String DOCUMENT_PICKER_FAILED = "Unable to open file picker.";
     private static final String DOCUMENT_WRITE_FAILED = "Failed to export file.";
@@ -3248,6 +3248,25 @@ public final class GboardPatchesSettingsActivity extends Activity
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context, R.string.gboard_patches_section_features),
                 rows));
+
+        List<GboardPatchesSettingsContract.Row> aboutRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+        aboutRows.add(new GboardPatchesSettingsContract.CommandRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_about_author_title),
+                "Qwerton Keyboard Project",
+                true,
+                () -> openExternalUrl(ABOUT_AUTHOR_URL)));
+        aboutRows.add(new GboardPatchesSettingsContract.CommandRow(
+                GboardSettingsText.get(context,
+                        R.string.gboard_patches_about_patch_version_title),
+                "Qwerton v1.3.5",
+                true,
+                () -> openExternalUrl(ABOUT_PATCH_REPOSITORY_URL)));
+
+        sections.add(new GboardPatchesSettingsContract.Section(
+                GboardSettingsText.get(context,
+                        R.string.gboard_patches_section_about),
+                aboutRows));
 
         return new GboardPatchesSettingsContract.Screen(
                 GboardSettingsText.get(context, R.string.gboard_patches_activity_title),

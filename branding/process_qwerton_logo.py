@@ -89,15 +89,15 @@ def process_icons():
     emblem_trans = Image.fromarray(emblem_arr)
 
     # Function to compose adaptive icon canvas of size S x S
-    # Target scale: emblem takes ~38.5% of total canvas (matching PixelBoard's exact safe-zone proportion)
+    # Target scale: emblem takes ~48% of total canvas (optimally filling visible circular safe-zone)
     def compose_adaptive_icon(size, transparent=False):
         if transparent:
             canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         else:
             canvas = Image.new("RGBA", (size, size), bg_rgba)
 
-        # Scale emblem so its max dimension is 38.5% of canvas size
-        target_dim = int(size * 0.385)
+        # Scale emblem so its max dimension is 48% of canvas size (~52dp in 108dp canvas)
+        target_dim = int(size * 0.48)
         scale = target_dim / max(emblem_w, emblem_h)
         new_w = int(emblem_crop.width * scale)
         new_h = int(emblem_crop.height * scale)
