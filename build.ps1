@@ -185,11 +185,11 @@ if (-not (Test-Path $KeystorePath)) {
         -keystore "$KeystorePath" `
         -alias qwerton `
         -keyalg RSA `
-        -keysize 2048 `
+        -keysize 4096 `
         -validity 10000 `
         -storepass qwerton `
         -keypass qwerton `
-        -dname "CN=Qwerton, OU=Qwerton, O=Qwerton, L=Unknown, ST=Unknown, C=US" 2>&1 | Out-Null
+        -dname "CN=Qwerton, OU=Mobile Keyboard Engineering, O=Qwerton, L=San Francisco, ST=California, C=US" 2>&1 | Out-Null
 }
 
 $PatcherJar = "tools\patcher.jar"
@@ -213,7 +213,9 @@ if ($ApplyConfig) {
             if ($optionsData[0].patches."Package Rename".options) {
                 $optionsData[0].patches."Package Rename".options.app_display_name = $TargetAppName
             }
-            $optionsData | ConvertTo-Json -Depth 10 | Set-Content $tmpOptions -Encoding utf8
+            $singleJson = $optionsData[0] | ConvertTo-Json -Depth 10
+            $jsonText = "[`n$singleJson`n]"
+            [System.IO.File]::WriteAllText((Resolve-Path -Path "tools\patcher-data").Path + "\active-options.json", $jsonText, [System.Text.UTF8Encoding]::new($false))
             $EffectiveOptionsFile = $tmpOptions
             Write-Host "[OK] Dynamic options prepared: $tmpOptions" -ForegroundColor Green
         } catch {
@@ -237,6 +239,7 @@ Write-Host "Executing patcher.jar..." -ForegroundColor White
     --temporary-files-path="tools\patcher-data\tmp" `
     -o="output\Qwerton.apk" `
     -r="output\patching-result.json" `
+    -f `
     "$InputApk"
 
 if ($LASTEXITCODE -ne 0) {
@@ -246,7 +249,7 @@ if ($LASTEXITCODE -ne 0) {
 # 8. Sanitize Resources
 if ($PythonBin -and (Test-Path "tools\sanitize_apk_resources.py")) {
     Write-Host "`nSanitizing APK resources and re-signing..." -ForegroundColor White
-    & $PythonBin "tools\sanitize_apk_resources.py" "output\Qwerton.apk" "$InputApk" "$KeystorePath"
+    & $PythonBin "tools\sanitize_apk_resources.py" "output\Qwerton.apk" "$InputApk" "$KeystorePath" "qwerton" "qwerton"
 }
 
 if ($TargetAppName -ne "Qwerton") {

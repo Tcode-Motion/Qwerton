@@ -63,6 +63,7 @@ PRESERVED_XML_PATTERNS = {
 
 PIXELBOARD_MARKERS = [
     b'pixelboard',
+    b'qwerton',
     b'gboardpatches',
     b'gboard_patches',
     b'akshaykadam',
@@ -103,7 +104,7 @@ def resolve_target_resource_paths(input_apk, aapt2_path):
         print(f"⚠️ Warning: Could not resolve dynamic resource paths: {e}")
         return set()
 
-def sanitize_apk(target_apk, input_apk, keystore_path):
+def sanitize_apk(target_apk, input_apk, keystore_path, ks_alias="qwerton", ks_pass="qwerton"):
     if not os.path.isfile(target_apk):
         print(f"Target APK does not exist: {target_apk}")
         sys.exit(1)
@@ -177,9 +178,9 @@ def sanitize_apk(target_apk, input_apk, keystore_path):
     sign_cmd = [
         apksigner, 'sign',
         '--ks', keystore_path,
-        '--ks-pass', 'pass:pixelboard',
-        '--key-pass', 'pass:pixelboard',
-        '--ks-key-alias', 'pixelboard',
+        '--ks-pass', f'pass:{ks_pass}',
+        '--key-pass', f'pass:{ks_pass}',
+        '--ks-key-alias', ks_alias,
         aligned_apk
     ]
     res = subprocess.run(sign_cmd, capture_output=True, text=True, shell=use_shell)
@@ -201,6 +202,8 @@ def sanitize_apk(target_apk, input_apk, keystore_path):
 
 if __name__ == '__main__':
     if len(sys.argv) < 4:
-        print("Usage: python3 sanitize_apk_resources.py <target_apk> <input_apk> <keystore_path>")
+        print("Usage: python3 sanitize_apk_resources.py <target_apk> <input_apk> <keystore_path> [alias] [pass]")
         sys.exit(1)
-    sanitize_apk(sys.argv[1], sys.argv[2], sys.argv[3])
+    alias = sys.argv[4] if len(sys.argv) > 4 else "qwerton"
+    pwd = sys.argv[5] if len(sys.argv) > 5 else "qwerton"
+    sanitize_apk(sys.argv[1], sys.argv[2], sys.argv[3], alias, pwd)
