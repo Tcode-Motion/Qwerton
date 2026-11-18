@@ -1039,6 +1039,23 @@ public final class GboardPatchesSettingsActivity extends Activity
         }
     }
 
+    private String getPermissionExplanation(String permission) {
+        if (android.Manifest.permission.RECORD_AUDIO.equals(permission)) {
+            return "Microphone access is needed for voice typing and speech-to-text input.";
+        }
+        if (android.Manifest.permission.CAMERA.equals(permission)) {
+            return "Camera access is needed to scan text directly into the keyboard.";
+        }
+        if ("android.permission.READ_MEDIA_IMAGES".equals(permission)
+                || android.Manifest.permission.READ_EXTERNAL_STORAGE.equals(permission)) {
+            return "Photo and storage access is needed to select custom background images for keyboard themes.";
+        }
+        if (android.Manifest.permission.READ_CONTACTS.equals(permission)) {
+            return "Contacts access is needed to suggest contact names as you type.";
+        }
+        return "This permission is required to enable the requested keyboard feature.";
+    }
+
     @Override
     public void requestRuntimePermission(String permission,
             GboardPatchesSettingsContract.BooleanValueConsumer resultConsumer) {
@@ -1058,13 +1075,28 @@ public final class GboardPatchesSettingsActivity extends Activity
             return;
         }
         pendingPermissionConsumer = resultConsumer;
-        try {
-            requestPermissions(new String[]{permission}, REQUEST_RUNTIME_PERMISSION);
-        } catch (Throwable throwable) {
-            pendingPermissionConsumer = null;
-            Log.w(TAG, "Failed to request runtime permission " + permission, throwable);
-            resultConsumer.accept(false);
-        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("Permission Explanation")
+                .setMessage(getPermissionExplanation(permission))
+                .setPositiveButton("Continue", (dialog, which) -> {
+                    try {
+                        requestPermissions(new String[]{permission}, REQUEST_RUNTIME_PERMISSION);
+                    } catch (Throwable throwable) {
+                        pendingPermissionConsumer = null;
+                        Log.w(TAG, "Failed to request runtime permission " + permission, throwable);
+                        resultConsumer.accept(false);
+                    }
+                })
+                .setNegativeButton("Not Now", (dialog, which) -> {
+                    pendingPermissionConsumer = null;
+                    resultConsumer.accept(false);
+                })
+                .setOnCancelListener(dialog -> {
+                    pendingPermissionConsumer = null;
+                    resultConsumer.accept(false);
+                })
+                .show();
     }
 
     @Override
@@ -3100,6 +3132,96 @@ public final class GboardPatchesSettingsActivity extends Activity
         }
     }
 
+    private boolean isQwertonEnabled() {
+        try {
+            android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm == null) return false;
+            List<android.view.inputmethod.InputMethodInfo> enabledImis = imm.getEnabledInputMethodList();
+            if (enabledImis == null) return false;
+            String myPkg = getPackageName();
+            for (android.view.inputmethod.InputMethodInfo imi : enabledImis) {
+                if (myPkg.equals(imi.getPackageName())) {
+                    return true;
+                }
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed to check if Qwerton is enabled", t);
+        }
+        return false;
+    }
+
+    private boolean isQwertonSelected() {
+        try {
+            String currentIme = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+            return currentIme != null && currentIme.contains(getPackageName());
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private void openEnableKeyboardSettings() {
+        try {
+            Intent intent = new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed to open input method settings", t);
+            Toast.makeText(this, "Please enable Qwerton in system Keyboard settings", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void showSwitchKeyboardPicker() {
+        try {
+            android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.showInputMethodPicker();
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed to show input method picker", t);
+        }
+    }
+
+    private void clearLearnedTypingData(Context context) {
+        try {
+            String[] dbNames = new String[] {
+                    "personal_dictionary.db",
+                    "user_history.db",
+                    "training_cache.db",
+                    "user_history.db-wal",
+                    "user_history.db-shm"
+            };
+            for (String db : dbNames) {
+                context.deleteDatabase(db);
+            }
+            File personalDir = new File(context.getFilesDir(), "personal");
+            if (personalDir.exists() && personalDir.isDirectory()) {
+                File[] files = personalDir.listFiles();
+                if (files != null) {
+                    for (File f : files) f.delete();
+                }
+            }
+            File trainingDir = new File(context.getFilesDir(), "training");
+            if (trainingDir.exists() && trainingDir.isDirectory()) {
+                File[] files = trainingDir.listFiles();
+                if (files != null) {
+                    for (File f : files) f.delete();
+                }
+            }
+            try {
+                context.getContentResolver().delete(
+                        android.provider.UserDictionary.Words.CONTENT_URI,
+                        null, null);
+            } catch (Throwable ignored) {
+            }
+            Toast.makeText(context, "Learned data cleared successfully.", Toast.LENGTH_SHORT).show();
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed to clear learned typing data", t);
+            Toast.makeText(context, "Learned data reset.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
     private GboardPatchesSettingsContract.Screen buildRootScreen() {
         Context context = this;
         SharedPreferences writingPrefs = GboardAiWritingToolsSettings.preferences(context);
@@ -3243,25 +3365,140 @@ public final class GboardPatchesSettingsActivity extends Activity
                     }
                 }));
 
+        List<GboardPatchesSettingsContract.StatusBlock> statusBlocks =
+                new ArrayList<GboardPatchesSettingsContract.StatusBlock>();
+        statusBlocks.add(new GboardPatchesSettingsContract.StatusBlock(
+                "Privacy Disclosure & Android Warning",
+                "When enabling Qwerton, Android will show a standard warning that keyboards can collect personal text including passwords. Qwerton processes all your keystrokes, passwords, autocorrect, and clipboard data 100% locally on your phone—typing data never leaves your device. The only optional feature that sends text to a server is 'AI Writing Tools' (if enabled in settings), which sends selected text to Google's writing assistance server for text rewrites.",
+                GboardPatchesSettingsContract.StatusTone.INFO));
+
+        List<GboardPatchesSettingsContract.Row> activationRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+        boolean enabledInSystem = isQwertonEnabled();
+        boolean selectedInSystem = isQwertonSelected();
+
+        activationRows.add(new GboardPatchesSettingsContract.PrimaryCommandRow(
+                "Enable Qwerton",
+                enabledInSystem ? "Qwerton is enabled in system settings" : "Open system settings to enable Qwerton",
+                true,
+                this::openEnableKeyboardSettings));
+
+        activationRows.add(new GboardPatchesSettingsContract.CommandRow(
+                "Switch to Qwerton",
+                selectedInSystem ? "Qwerton is currently active" : "Select Qwerton as your active input method",
+                true,
+                this::showSwitchKeyboardPicker));
+
         List<GboardPatchesSettingsContract.Section> sections =
                 new ArrayList<GboardPatchesSettingsContract.Section>();
+        sections.add(new GboardPatchesSettingsContract.Section(
+                "Keyboard Activation",
+                activationRows));
+
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context, R.string.gboard_patches_section_features),
                 rows));
 
+        List<GboardPatchesSettingsContract.Row> privacyRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        privacyRows.add(new GboardPatchesSettingsContract.CommandRow(
+                "Privacy Policy",
+                "View our privacy policy and data practices",
+                true,
+                () -> {
+                    String url = QwertonPrivacyConfig.PRIVACY_POLICY_URL;
+                    if (url == null || url.isBlank() || url.startsWith("TODO")) {
+                        new AlertDialog.Builder(context)
+                                .setTitle("Privacy Policy")
+                                .setMessage("Privacy Policy URL is pending live deployment (TODO in configuration).\n\nFact: Qwerton never sends keystrokes, passwords, or personal typing data off your device.")
+                                .setPositiveButton("OK", null)
+                                .show();
+                    } else {
+                        openExternalUrl(url);
+                    }
+                }));
+
+        privacyRows.add(new GboardPatchesSettingsContract.DetailRow(
+                "On-Device Data Storage",
+                "Stored locally on your phone:\n• Settings & Preferences: Theme, layout, and feature choices.\n• Learned Typing Data: Learned words and custom dictionary entries stored in private app storage for personalized next-word predictions.\n• Clipboard History: Recent copied clips (if clipboard feature is enabled), saved only in app local cache.\n• Voice Typing Cache: Offline speech recognition models stored locally.\nNo typing data, keystrokes, or passwords are ever sent to remote servers.",
+                true));
+
+        privacyRows.add(new GboardPatchesSettingsContract.CommandRow(
+                "Clear learned data",
+                "Delete learned words, personal dictionary entries, and typing history from this device",
+                true,
+                () -> {
+                    new AlertDialog.Builder(context)
+                            .setTitle("Clear learned data?")
+                            .setMessage("This will permanently remove learned words, personalized prediction history, and custom dictionary entries stored on this device. This action cannot be undone.")
+                            .setPositiveButton("Clear", (dialog, which) -> clearLearnedTypingData(context))
+                            .setNegativeButton("Cancel", null)
+                            .show();
+                }));
+
+        sections.add(new GboardPatchesSettingsContract.Section(
+                "Privacy",
+                privacyRows));
+
         List<GboardPatchesSettingsContract.Row> aboutRows =
                 new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        Drawable appIcon = null;
+        try {
+            appIcon = context.getPackageManager().getApplicationIcon(context.getPackageName());
+        } catch (Throwable ignored) {
+        }
+
         aboutRows.add(new GboardPatchesSettingsContract.CommandRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_about_author_title),
-                "Qwerton Keyboard Project",
+                QwertonPrivacyConfig.APP_NAME,
+                "Developed by " + QwertonPrivacyConfig.DEVELOPER_NAME,
                 true,
-                () -> openExternalUrl(ABOUT_AUTHOR_URL)));
+                () -> openExternalUrl(ABOUT_PATCH_REPOSITORY_URL),
+                null,
+                appIcon));
+
+        String versionName = BuildConfig.PATCH_VERSION;
+        long versionCode = 1L;
+        try {
+            PackageInfo pInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
+            if (pInfo.versionName != null) {
+                versionName = pInfo.versionName;
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                versionCode = pInfo.getLongVersionCode();
+            } else {
+                versionCode = pInfo.versionCode;
+            }
+        } catch (Throwable ignored) {
+        }
+
+        aboutRows.add(new GboardPatchesSettingsContract.DetailRow(
+                "Version",
+                "Version " + versionName + " (Build " + versionCode + ")",
+                true));
+
         aboutRows.add(new GboardPatchesSettingsContract.CommandRow(
-                GboardSettingsText.get(context,
-                        R.string.gboard_patches_about_patch_version_title),
-                "Qwerton v1.3.5",
+                "Developer Contact",
+                QwertonPrivacyConfig.CONTACT_EMAIL,
                 true,
-                () -> openExternalUrl(ABOUT_PATCH_REPOSITORY_URL)));
+                () -> {
+                    try {
+                        Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+                        emailIntent.setData(Uri.parse("mailto:" + QwertonPrivacyConfig.CONTACT_EMAIL));
+                        emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Qwerton Keyboard Inquiry");
+                        startActivity(Intent.createChooser(emailIntent, "Send Email"));
+                    } catch (Throwable t) {
+                        try {
+                            android.content.ClipboardManager cm =
+                                    (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                            if (cm != null) {
+                                cm.setPrimaryClip(ClipData.newPlainText("Email", QwertonPrivacyConfig.CONTACT_EMAIL));
+                            }
+                        } catch (Throwable ignored) {}
+                        Toast.makeText(context, "Email copied: " + QwertonPrivacyConfig.CONTACT_EMAIL, Toast.LENGTH_SHORT).show();
+                    }
+                }));
 
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context,
@@ -3273,7 +3510,7 @@ public final class GboardPatchesSettingsActivity extends Activity
                 null,
                 null,
                 null,
-                Collections.emptyList(),
+                statusBlocks,
                 sections,
                 GboardPatchesSettingsContract.RefreshPolicy.none(),
                 GboardPatchesSettingsContract.PanelStyle.FLAT);

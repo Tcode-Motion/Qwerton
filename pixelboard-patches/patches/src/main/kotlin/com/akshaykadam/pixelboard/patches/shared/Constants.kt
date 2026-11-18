@@ -6,9 +6,9 @@ internal object Constants {
     const val APP_NAME = "Qwerton"
     const val GBOARD_PACKAGE_NAME = "com.google.android.inputmethod.latin"
     const val GBOARD_PATCHED_PACKAGE_NAME = "com.keyboard.qwerton"
-    const val GBOARD_PATCH_AUTHOR = "Qwerton Keyboard Project"
+    const val GBOARD_PATCH_AUTHOR = "T Code Motion"
     const val GBOARD_PATCH_AUTHOR_URL = ""
-    const val GBOARD_PATCH_REPOSITORY_URL = ""
+    const val GBOARD_PATCH_REPOSITORY_URL = "https://github.com/Tcode-Motion/Qwerton"
     val GBOARD_PATCH_VERSION = PatchBuildInfo.VERSION
 
     val COMPATIBILITY_GBOARD = Compatibility(

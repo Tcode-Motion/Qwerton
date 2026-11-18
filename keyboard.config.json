@@ -14,10 +14,16 @@
   "branding": {
     "appName": "Qwerton",
     "applicationId": "com.keyboard.qwerton",
-    "companyOrAuthor": "Qwerton Keyboard Project",
+    "companyOrAuthor": "T Code Motion",
+    "contactEmail": "tcodemotion@gmail.com",
     "accentColor": "#00C2FF",
     "supportsMaterial3Expressive": true,
     "status": "Official Rebrand"
+  },
+  "privacy": {
+    "policyUrl": "TODO_PRIVACY_POLICY_URL",
+    "developerName": "T Code Motion",
+    "contactEmail": "tcodemotion@gmail.com"
   },
   "patches": {
     "packageRename": {

@@ -44,7 +44,9 @@ public final class GboardFeaturesScreenSettingsTest {
         List<GboardPatchesSettingsContract.Section> sections = screen.getSections();
         Assert.assertFalse(sections.isEmpty());
 
-        GboardPatchesSettingsContract.Section featuresSection = sections.get(0);
+        GboardPatchesSettingsContract.Section featuresSection = sections.stream()
+                .filter(s -> s.getTitle() != null && s.getTitle().toString().toLowerCase().contains("feature"))
+                .findFirst().orElse(sections.get(0));
         List<? extends GboardPatchesSettingsContract.Row> rows = featuresSection.getItems();
 
         GboardPatchesSettingsContract.ToggleRow googleSansRow = null;

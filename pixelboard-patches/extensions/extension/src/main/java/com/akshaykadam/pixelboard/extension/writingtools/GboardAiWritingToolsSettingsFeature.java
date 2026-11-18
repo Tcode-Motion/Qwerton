@@ -109,12 +109,19 @@ public final class GboardAiWritingToolsSettingsFeature
                             preferences,
                             value)));
 
+            List<GboardPatchesSettingsContract.StatusBlock> statusBlocks =
+                    new ArrayList<GboardPatchesSettingsContract.StatusBlock>();
+            statusBlocks.add(new GboardPatchesSettingsContract.StatusBlock(
+                    "Network & Data Notice",
+                    "When using Proofread or Rewrite tools, the selected text you submit is sent to Google writing assistance servers (staging-gboard-imagen-pa.sandbox.googleapis.com) to generate rewritten suggestions. Passwords, unselected keystrokes, and regular typing data are never sent.",
+                    GboardPatchesSettingsContract.StatusTone.INFO));
+
             return new GboardPatchesSettingsContract.Screen(
                     entryTitle,
                     headerBadge,
                     entryTitle,
                     headerSummary,
-                    Collections.emptyList(),
+                    statusBlocks,
                     Collections.singletonList(new GboardPatchesSettingsContract.Section(
                             sectionBehavior,
                             behaviorRows)),

@@ -143,6 +143,38 @@ internal fun applyGboardPatchesSettings(
 
     activity.setAndroidAttribute("name", GBOARD_PATCHES_SETTINGS_ACTIVITY_CLASS)
     activity.setAndroidAttribute("exported", "true")
+    activity.setAndroidAttribute("label", PIXELBOARD_SETTINGS_TITLE)
+
+    val stockLauncherActivity = application.childElements("activity").firstOrNull {
+        it.getAttributeNS(ANDROID_NS, "name") == "com.google.android.libraries.inputmethod.launcher.LauncherActivity" ||
+            it.getAttribute("android:name") == "com.google.android.libraries.inputmethod.launcher.LauncherActivity"
+    }
+    stockLauncherActivity?.childElements("intent-filter")?.forEach { filter ->
+        filter.childElements("category").toList().forEach { cat ->
+            if (cat.getAttributeNS(ANDROID_NS, "name") == "android.intent.category.LAUNCHER" ||
+                cat.getAttribute("android:name") == "android.intent.category.LAUNCHER") {
+                filter.removeChild(cat)
+            }
+        }
+    }
+
+    val hasLauncherFilter = activity.childElements("intent-filter").any { filter ->
+        filter.childElements("category").any { cat ->
+            cat.getAttributeNS(ANDROID_NS, "name") == "android.intent.category.LAUNCHER" ||
+                cat.getAttribute("android:name") == "android.intent.category.LAUNCHER"
+        }
+    }
+    if (!hasLauncherFilter) {
+        val launcherFilter = manifestDocument.createElement("intent-filter")
+        val mainAction = manifestDocument.createElement("action")
+        mainAction.setAndroidAttribute("name", "android.intent.action.MAIN")
+        val launcherCategory = manifestDocument.createElement("category")
+        launcherCategory.setAndroidAttribute("name", "android.intent.category.LAUNCHER")
+        launcherFilter.appendChild(mainAction)
+        launcherFilter.appendChild(launcherCategory)
+        activity.appendChild(launcherFilter)
+    }
+
     val settingsActivity = application.childElements("activity").firstOrNull {
         it.getAttributeNS(ANDROID_NS, "name") == GBOARD_SETTINGS_ACTIVITY_CLASS ||
             it.getAttribute("android:name") == GBOARD_SETTINGS_ACTIVITY_CLASS

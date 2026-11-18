@@ -77,11 +77,14 @@ android {
     }
 
     defaultConfig {
-        buildConfigField("String", "PATCH_AUTHOR", "\"Qwerton Keyboard Project\"")
+        buildConfigField("String", "PATCH_AUTHOR", "\"T Code Motion\"")
         buildConfigField("String", "PATCH_AUTHOR_URL", "\"\"")
         buildConfigField("String", "APP_NAME", "\"Qwerton\"")
-        buildConfigField("String", "PATCH_REPOSITORY_URL", "\"\"")
+        buildConfigField("String", "PATCH_REPOSITORY_URL", "\"https://github.com/Tcode-Motion/Qwerton\"")
         buildConfigField("String", "PATCH_VERSION", "\"${project.version}\"")
+        buildConfigField("String", "DEVELOPER_NAME", "\"T Code Motion\"")
+        buildConfigField("String", "CONTACT_EMAIL", "\"tcodemotion@gmail.com\"")
+        buildConfigField("String", "PRIVACY_POLICY_URL", "\"TODO_PRIVACY_POLICY_URL\"")
     }
 
     sourceSets.named("main") {
