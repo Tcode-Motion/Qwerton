@@ -1,4 +1,4 @@
-# 🧪 NovaBoard: Testing Foundation & Quality Assurance Suite
+# 🧪 Qwerton: Testing Foundation & Quality Assurance Suite
 
 > **Comprehensive test execution matrix, automated verification checks, regression procedures, and bug tracking templates.**
 
@@ -11,8 +11,8 @@
 | **1. Build Verification** | `build.ps1 -VerifyOnly` | Automated CLI | Java 21, Android SDK build-tools, and Python detected cleanly. |
 | **2. Patch Recompilation** | `.\build.ps1 -Rebuild` | Gradle CLI | `.mpp` patch bundle compiles with exit code 0. |
 | **3. Resource Sanitization**| `sanitize_apk_resources.py` | Python CLI | Restores binary XMLs, `zipalign` succeeds, `apksigner verify` outputs `VERIFIED`. |
-| **4. Package Installation** | `adb install -r output/PixelBoard.apk` | ADB Shell | Package installed cleanly without `INSTALL_FAILED_CONFLICTING_PROVIDER` or signature errors. |
-| **5. IME Registration** | `adb shell ime list -a` | ADB Shell | `com.novaboard.app/.LatinIME` listed as enabled input method. |
+| **4. Package Installation** | `adb install -r output/Qwerton.apk` | ADB Shell | Package installed cleanly without `INSTALL_FAILED_CONFLICTING_PROVIDER` or signature errors. |
+| **5. IME Registration** | `adb shell ime list -a` | ADB Shell | `com.keyboard.qwerton/.LatinIME` listed as enabled input method. |
 | **6. Touch & Glide Typing** | Manual EditText interaction | Interactive Manual | Keypress renders character within 16ms; gesture trails render smoothly. |
 | **7. Suggestion Strip Undo** | Autocorrect single word | Interactive Manual | Undo button appears in strip; 1 tap reverts autocorrected word. |
 | **8. Rambler Voice Dictation**| Mic activation in noisy environment | Device Microphone | Filters filler words ("um", "ah"); retains mid-sentence edits. |
@@ -62,7 +62,7 @@ When filing an issue in your repository, use the following template:
 - **Android Version**: [e.g. Android 14 / API 34]
 - **Device Model**: [e.g. Pixel 8 / Samsung Galaxy S23]
 - **Base Gboard Version**: [e.g. 18.6.3.1002251336]
-- **NovaBoard Version**: [e.g. 1.0.0-dev]
+- **Qwerton Version**: [e.g. 1.0.0-dev]
 
 **Steps to Reproduce**:
 1. Open any app with an input field.
@@ -86,11 +86,11 @@ adb logcat -d -s GboardNova:* AndroidRuntime:*
 ## 4. Test Report Template
 
 ```markdown
-# 📋 NovaBoard Quality Assurance Execution Report
+# 📋 Qwerton Quality Assurance Execution Report
 
 **Date of Execution**: YYYY-MM-DD  
 **Tester**: [Name / Agent]  
-**Target Build**: output/NovaBoard-vX.X.X.apk (Commit: [Git Hash])  
+**Target Build**: output/Qwerton-vX.X.X.apk (Commit: [Git Hash])  
 **Target Device**: [Device Model] running Android [Version]  
 
 ### Summary of Results:

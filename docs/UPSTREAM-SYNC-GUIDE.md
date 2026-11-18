@@ -1,6 +1,6 @@
 # 🔄 Upstream Synchronization & Conflict Resolution Guide
 
-> **A deterministic, step-by-step operational guide for pulling upstream PixelBoard improvements safely into NovaBoard.**
+> **A deterministic, step-by-step operational guide for pulling upstream PixelBoard improvements safely into Qwerton.**
 
 ---
 
@@ -8,7 +8,7 @@
 
 When maintaining a customized downstream derivative of an upstream project, the greatest danger is **silent regression**: an automated merge or rebase overwriting your custom UI, custom features, or branding.
 
-To prevent this, NovaBoard enforces a **non-destructive, branch-isolated synchronization policy**:
+To prevent this, Qwerton enforces a **non-destructive, branch-isolated synchronization policy**:
 1. **Never sync directly into `main` or `develop`.**
 2. **Never force-push (`--force`) to any branch.**
 3. **Never automatically accept upstream changes in custom UI zones.**
@@ -82,7 +82,7 @@ If Git flags a conflict during `sync-upstream.ps1 -Action Sync`, Git pauses and 
 | :--- | :--- | :--- |
 | **`pixelboard-patches/extensions/...`**<br>(e.g. `GboardPatchesSettingsActivity.java`) | Upstream added a new setting; you customized UI styling. | **Protect Local UI**. Retain custom layout, styles, and themes. Port *only* the new underlying functional preference logic from upstream. |
 | **`pixelboard-patches/patches/...`**<br>(e.g. `GboardPatchRegistry.kt`) | Upstream updated patch bytecode signatures for a newer Gboard build. | **Accept Upstream**. Upstream signatures are tuned to match obfuscated Gboard method bytecode. |
-| **`options.json` / `patches-bundle.json`** | Upstream changed app display name or patch version. | **Keep Local Branding**. Maintain custom app name (`NovaBoard`) and package name while updating the patch version number. |
+| **`options.json` / `patches-bundle.json`** | Upstream changed app display name or patch version. | **Keep Local Branding**. Maintain custom app name (`Qwerton`) and package name while updating the patch version number. |
 | **`tools/` & `build.*`** | Upstream changed packaging script. | **Preserve Windows Fixes**. Keep our cross-platform `.exe`/`.bat` fixes in `sanitize_apk_resources.py` and native `build.ps1`. |
 
 ### Step-by-Step Conflict Resolution Procedure:

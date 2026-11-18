@@ -55,6 +55,6 @@ Hi mate thanks for this app i love keyboard but i hate the copy section it separ
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

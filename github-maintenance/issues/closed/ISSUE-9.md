@@ -29,6 +29,6 @@ When I use translation feature it's not working
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

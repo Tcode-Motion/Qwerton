@@ -35,6 +35,6 @@ An option to add a Qwerty keyboard layout with a dedicated apostrophe key. Or ju
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

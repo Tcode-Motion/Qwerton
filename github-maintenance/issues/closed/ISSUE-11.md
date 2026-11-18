@@ -36,6 +36,6 @@ When using Bengali voice typing in rambler mode, it doesn't work properly. It ty
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

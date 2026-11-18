@@ -1,4 +1,4 @@
-# 📋 NovaBoard: Comprehensive Feature Inventory & Matrix
+# 📋 Qwerton: Comprehensive Feature Inventory & Matrix
 
 > **Granular functional analysis of all 17 feature subsystems across the keyboard engine.**
 

@@ -31,6 +31,6 @@ I've been trying out pixel board and I've gotten used to the normal gboards emoj
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

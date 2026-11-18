@@ -58,6 +58,6 @@ Gboard and Wispr Flow each offer part of this, and Google's own Eloquent app on 
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

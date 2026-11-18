@@ -22,6 +22,6 @@ Even if I add _ig_ to the "All languages" dictionary, it keeps correcting.
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

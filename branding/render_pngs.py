@@ -126,7 +126,7 @@ async def render_all_pngs():
 <body>
   <div class="header">
     <h1>QWERTON LOGO SELECTION MATRIX</h1>
-    <p>13 Independent Brand Identity Concepts &middot; Package: com.kywboard</p>
+    <p>13 Independent Brand Identity Concepts &middot; Package: com.keyboard.qwerton</p>
   </div>
   <div class="grid">
 """

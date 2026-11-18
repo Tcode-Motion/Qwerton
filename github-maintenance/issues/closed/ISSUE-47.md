@@ -64,6 +64,6 @@ So these are the changes and issues I have noted in the new update. So now I am 
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

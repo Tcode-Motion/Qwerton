@@ -48,6 +48,6 @@ Thanks for the project! I'd be happy to test a 32-bit build on my device.
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

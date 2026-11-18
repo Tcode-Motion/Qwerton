@@ -105,6 +105,6 @@ Thanks again for your time, your thorough review, and for the great work on Pixe
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

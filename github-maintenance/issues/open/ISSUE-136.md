@@ -88,6 +88,6 @@ Bro I can't see the option to correct text with ai, it seems to have been remove
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

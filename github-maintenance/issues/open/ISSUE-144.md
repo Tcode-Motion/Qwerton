@@ -22,6 +22,6 @@ I would like the option to add a QWERTY keyboard layout that includes a dedicate
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

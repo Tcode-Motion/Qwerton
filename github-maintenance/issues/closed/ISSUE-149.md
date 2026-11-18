@@ -82,6 +82,6 @@ Allow for custom keyboard sounds to be available. Like the iphone keyboard sound
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

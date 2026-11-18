@@ -122,6 +122,6 @@ In the first screenshot, we see the Pixelboard keyboard, and in the second scree
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

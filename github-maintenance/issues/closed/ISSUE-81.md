@@ -31,6 +31,6 @@ FUTO Keyboard (https://keyboard.futo.tech/) has a similar toolbar, and it makes 
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

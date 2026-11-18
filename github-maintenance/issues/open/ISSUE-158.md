@@ -18,6 +18,6 @@ On regular Gboard, when you highlight multiple words and tap shift, they change 
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

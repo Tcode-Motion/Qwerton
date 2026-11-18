@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "project": {
-    "name": "NovaBoard GitHub Maintenance Automation",
+    "name": "Qwerton GitHub Maintenance Automation",
     "upstreamRepo": "Akshayykadam/PixelBoard",
     "localDevBranch": "develop",
     "maintenanceBranch": "maintenance/github-issues-integration",

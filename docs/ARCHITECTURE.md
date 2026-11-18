@@ -1,4 +1,4 @@
-# 🏛️ NovaBoard: System Architecture & Technical Specification
+# 🏛️ Qwerton: System Architecture & Technical Specification
 
 > **Comprehensive architectural design of the bytecode transformation, runtime injection, and synchronization engine.**
 
@@ -6,7 +6,7 @@
 
 ## 1. High-Level System Architecture
 
-NovaBoard decouples keyboard innovation into three cleanly partitioned layers:
+Qwerton decouples keyboard innovation into three cleanly partitioned layers:
 1. **The Base Engine (Stock Gboard)**: Provides input connection routing, gesture tracking, layout metrics, and platform IME integration.
 2. **The AST Bytecode Transformation Layer (`pixelboard-patches/patches`)**: Morphe-driven patch definitions that modify DEX bytecode during packaging to disable signature verification, rename package authority, and wire runtime extension hooks.
 3. **The Injected Runtime Extension (`pixelboard-patches/extensions`)**: Compiled Java/Android runtime package (`.rve`) containing the user-facing settings dashboard, AI writing tools client, Rambler state machine, and in-app updater.
@@ -35,7 +35,7 @@ graph TD
         FinalAPK --> IME["Android InputMethodManager"]
         IME --> CoreIME["Gboard Core Engine (Obfuscated)"]
         CoreIME -->|Hook Invocation| InjectedRVE["Injected Runtime (.rve)"]
-        InjectedRVE --> SettingsUI["NovaBoard Settings Activity"]
+        InjectedRVE --> SettingsUI["Qwerton Settings Activity"]
         InjectedRVE --> AIWriting["AI Writing Tools Controller"]
         InjectedRVE --> RamblerVoice["Rambler Dictation Engine"]
     end
@@ -53,7 +53,7 @@ sequenceDiagram
     actor User
     participant App as Host Application (e.g. Chat/Browser)
     participant IMM as Android InputMethodManager
-    participant GboardCore as NovaBoard Patched Engine
+    participant GboardCore as Qwerton Patched Engine
     participant Ext as Injected Runtime Extension (.rve)
     participant ASR as Speech / Rambler Engine
     participant Server as AI Backend

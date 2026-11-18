@@ -1,4 +1,4 @@
-# 🌳 NovaBoard: Git Workflow & Branching Architecture
+# 🌳 Qwerton: Git Workflow & Branching Architecture
 
 > **Complete Git branch model, remote topology, commit conventions, and repository protection rules.**
 
@@ -6,7 +6,7 @@
 
 ## 1. Remote Topology
 
-NovaBoard uses a strict asymmetric remote architecture to guarantee that custom code can never accidentally be pushed upstream:
+Qwerton uses a strict asymmetric remote architecture to guarantee that custom code can never accidentally be pushed upstream:
 
 ```
                   ┌──────────────────────────────────────────┐
@@ -60,7 +60,7 @@ gitGraph
     commit id: "v1.3.5 Base"
     branch develop
     checkout develop
-    commit id: "Init NovaBoard Arch"
+    commit id: "Init Qwerton Arch"
     commit id: "Modular Branding Config"
     branch feature/redesign-settings
     checkout feature/redesign-settings

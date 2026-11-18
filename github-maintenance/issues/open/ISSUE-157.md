@@ -18,6 +18,6 @@ Hi! Not really an issue but a feature request. Is there a way to add custom stic
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

@@ -22,6 +22,6 @@ Would it be possible to fix that so we could easily see what's new in the Morphe
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

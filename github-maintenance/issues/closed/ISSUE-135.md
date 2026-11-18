@@ -33,6 +33,6 @@ Add X, C, V as cut, copy, and paste. It will enhance the keyboard typing experie
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

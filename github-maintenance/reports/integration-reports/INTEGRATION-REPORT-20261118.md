@@ -1,4 +1,4 @@
-# 🏁 NovaBoard GitHub Maintenance Integration Report
+# 🏁 Qwerton GitHub Maintenance Integration Report
 
 **Date**: 2026-11-18  
 **Source Branch**: `maintenance/github-issues-integration`  
@@ -29,6 +29,6 @@
 - [x] **Base Branch Confirmation**: `maintenance/github-issues-integration` branched directly from `develop` at commit `b0d6046`.
 - [x] **Zero Conflicts**: Clean non-fast-forward merge path into `develop`.
 - [x] **Toolchain Preflight**: Java 21 LTS, Android SDK Build-Tools 37.0.0, and Python 3.13 validated.
-- [x] **Custom Features Protected**: NovaBoard branding, `keyboard.config.json`, and two-repo architecture remain 100% intact.
+- [x] **Custom Features Protected**: Qwerton branding, `keyboard.config.json`, and two-repo architecture remain 100% intact.
 - [x] **Upstream Repos Untouched**: `01-UPSTREAM-PIXELBOARD/` confirmed clean on `main` branch.
 - [x] **Remote Push Safety**: Upstream push remote strictly mapped to `NO_PUSH_ALLOWED`.

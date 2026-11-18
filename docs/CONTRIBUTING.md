@@ -1,4 +1,4 @@
-# 🤝 NovaBoard: Contributing Guidelines
+# 🤝 Qwerton: Contributing Guidelines
 
 > **Coding standards, patch authoring rules, and review workflows for contributors.**
 

@@ -43,6 +43,6 @@ The keyboard should install and work properly on Android 10 (API 29) without bre
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

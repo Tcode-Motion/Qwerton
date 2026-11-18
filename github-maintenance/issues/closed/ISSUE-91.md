@@ -38,6 +38,6 @@ Hi, it's honestly kinda useless if there us no possibility for personal dictiona
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

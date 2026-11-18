@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NovaBoard GitHub Maintenance Database Generator
+Qwerton GitHub Maintenance Database Generator
 Parses raw GitHub issue and PR dumps from Akshayykadam/PixelBoard,
 classifies every item, and generates markdown dossiers, JSON/CSV databases,
 and analytical reports.
@@ -192,8 +192,8 @@ def main():
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: {"Yes" if c['state'] == 'OPEN' else "Resolved in Baseline"}
+## Qwerton Impact Assessment
+- **Affects Qwerton**: {"Yes" if c['state'] == 'OPEN' else "Resolved in Baseline"}
 - **Action Required**: {"Review for selective fix/adaptation" if c['state'] == 'OPEN' else "Monitor for regression"}
 """)
 
@@ -272,7 +272,7 @@ def main():
 
 ---
 
-## NovaBoard Porting Decision
+## Qwerton Porting Decision
 - **Porting Status**: {"Candidate for selective porting" if pnum == 169 else "Audited for future milestone"}
 """)
 
@@ -282,7 +282,7 @@ def main():
 
     # Generate dashboard.md
     with open(os.path.join(MAINT_DIR, "dashboard.md"), "w", encoding="utf-8") as f:
-        f.write(f"""# 📊 NovaBoard GitHub Maintenance & Issue Dashboard
+        f.write(f"""# 📊 Qwerton GitHub Maintenance & Issue Dashboard
 
 > **Real-time synchronized audit of all 155 upstream issues and 18 pull requests.**  
 > *Last Ingestion: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*
@@ -311,7 +311,7 @@ def main():
 | :--- | :--- | :--- |
 | **Confirmed Bug** | {category_counts.get('Confirmed bug', 0)} | High priority investigation for maintenance branch |
 | **Potential Bug** | {category_counts.get('Potential bug', 0)} | Triage and attempt reproduction |
-| **Feature Request** | {category_counts.get('Feature request', 0)} | Catalog for NovaBoard roadmap evaluation |
+| **Feature Request** | {category_counts.get('Feature request', 0)} | Catalog for Qwerton roadmap evaluation |
 | **Compatibility Issue** | {category_counts.get('Compatibility issue', 0)} | OEM & Android version specific tracking |
 | **Performance Issue** | {category_counts.get('Performance issue', 0)} | Latency and memory audits |
 | **Security Issue** | {category_counts.get('Security issue', 0)} | Immediate code path inspection |
@@ -396,7 +396,7 @@ Every pull request proposed upstream was analyzed against:
   - Issue #146: Voice typing stops when rotating screen.
   - Issue #165: PR addressing rotation grace period.
   - Issue #148: Keyboard restarts on fold/unfold.
-- **Status in NovaBoard**: **Resolved in v1.3.5 Baseline** via 1500ms rotation grace period state machine.
+- **Status in Qwerton**: **Resolved in v1.3.5 Baseline** via 1500ms rotation grace period state machine.
 
 ---
 
@@ -406,7 +406,7 @@ Every pull request proposed upstream was analyzed against:
   - Issue #167: Appends duplicate text instead of replacing when editing mid-sentence.
   - Issue #166: Reinserts clipboard items on dictation start.
   - Issue #158: Voice typing inserts repeated words after punctuation.
-- **Status in NovaBoard**: Partially mitigated in v1.3.5; requires cursor-boundary synchronization.
+- **Status in Qwerton**: Partially mitigated in v1.3.5; requires cursor-boundary synchronization.
 
 ---
 
@@ -416,18 +416,18 @@ Every pull request proposed upstream was analyzed against:
   - Issue #154: Voice dictation drifts to Slovak when speaking Czech.
   - Issue #172: Incorrect language recognition in Persian-English voice typing.
   - Issue #95: Bengali-only selector needed.
-- **Status in NovaBoard**: Strict language policy enforced in v1.3.5; PR #169 enhances globe key cycling.
+- **Status in Qwerton**: Strict language policy enforced in v1.3.5; PR #169 enhances globe key cycling.
 """)
 
     # 3. upstream-fix-analysis.md
     with open(os.path.join(MAINT_DIR, "analysis/upstream-fix-analysis.md"), "w", encoding="utf-8") as f:
         f.write("""# 🧩 Upstream Fix Audit & Baseline Verification (v1.3.5)
 
-> **Detailed audit of fixes delivered in official PixelBoard releases and their verification status in NovaBoard.**
+> **Detailed audit of fixes delivered in official PixelBoard releases and their verification status in Qwerton.**
 
 ---
 
-| Issue ID | Upstream Commit / PR | Fixed Feature | Verification in NovaBoard Source |
+| Issue ID | Upstream Commit / PR | Fixed Feature | Verification in Qwerton Source |
 | :--- | :--- | :--- | :--- |
 | **#168** | Commit `417ff1f` | Native Split Readiness Gate | Verified in `pixelboard-patches/patches/.../advancedvoice/` |
 | **#165** / **#146**| PR #165 | 1.5s Rotation Grace Period | Verified in `GboardAdvancedVoiceRuntime.java` |
@@ -463,7 +463,7 @@ Every pull request proposed upstream was analyzed against:
     with open(os.path.join(MAINT_DIR, "analysis/issue-analysis.md"), "w", encoding="utf-8") as f:
         f.write("""# 🧠 Deep Technical Issue Analysis & Architecture Impact
 
-> **Comprehensive domain-by-domain assessment of open community issues against NovaBoard's decoupled architecture.**
+> **Comprehensive domain-by-domain assessment of open community issues against Qwerton's decoupled architecture.**
 
 ---
 

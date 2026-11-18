@@ -35,6 +35,6 @@ Some projects like Morphe & YouTube Re-Vanced went to patching APKs locally on t
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

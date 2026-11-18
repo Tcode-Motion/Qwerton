@@ -43,6 +43,6 @@ I’d really appreciate it if there’s somehow a way to make this work. It’s 
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

@@ -27,6 +27,6 @@ I saw this issue, suddenly when the keyboard opens, the glow of this voice input
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

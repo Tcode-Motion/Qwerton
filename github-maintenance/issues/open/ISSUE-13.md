@@ -18,6 +18,6 @@ Yeah. i know issues are not supposed to be used like this but i just wanted to s
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

@@ -35,6 +35,6 @@ Hello! I want to use this keyboard as my main. But it feels so annoying when I w
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

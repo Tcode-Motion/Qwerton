@@ -18,6 +18,6 @@ I saw a trackpad for Gboard a few months ago. Do you think it could be integrate
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    NovaBoard - Master GitHub Maintenance Automation CLI
+    Qwerton - Master GitHub Maintenance Automation CLI
 .DESCRIPTION
     Automates GitHub issue scanning, pull request ingestion, dossier generation,
     verification, and safe branch merging.
@@ -110,7 +110,7 @@ switch ($Action) {
     }
 
     "Report" {
-        Write-Header "NovaBoard GitHub Maintenance Dashboard"
+        Write-Header "Qwerton GitHub Maintenance Dashboard"
         $dashboardPath = "$RepoRoot\github-maintenance\dashboard.md"
         if (Test-Path $dashboardPath) {
             Get-Content $dashboardPath | Select-Object -First 45 | ForEach-Object { Write-Host $_ }

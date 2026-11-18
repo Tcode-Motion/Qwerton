@@ -32,6 +32,6 @@ Actual Behavior: Once an English word is typed, all subsequent input remains in 
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

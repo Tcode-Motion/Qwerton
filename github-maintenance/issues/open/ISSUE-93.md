@@ -36,6 +36,6 @@ Sources distinguishing ordinary Bengali recognition from advanced support: [Goog
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

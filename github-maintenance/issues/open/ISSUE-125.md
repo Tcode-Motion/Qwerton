@@ -41,6 +41,6 @@ What do you think of the idea? Thanks a bunch for the amazing work on the tool! 
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

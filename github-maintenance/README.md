@@ -1,4 +1,4 @@
-# 🛠️ NovaBoard: GitHub Maintenance & Issue Database
+# 🛠️ Qwerton: GitHub Maintenance & Issue Database
 
 > **Systematic issue discovery, pull request auditing, bug fix tracking, and safe branch integration platform.**
 
@@ -67,7 +67,7 @@ Additional terminal states:
 - `ALREADY FIXED`: Issue verified as resolved in the v1.3.5 baseline.
 - `BLOCKED`: Requires missing upstream bindings or external dependencies.
 - `NEEDS HUMAN REVIEW`: Subjective design or feature request requiring user guidance.
-- `REJECTED`: Incompatible with NovaBoard's decoupled architecture or custom UI.
+- `REJECTED`: Incompatible with Qwerton's decoupled architecture or custom UI.
 
 ---
 

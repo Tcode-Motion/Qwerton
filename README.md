@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎹 NovaBoard (Independent Keyboard Platform)
+# 🎹 Qwerton (Independent Keyboard Platform)
 
 **An independent, high-performance Android keyboard featuring Google's Gemini Rambler Natural Voice Dictation, in-line AI Writing Assistant, Extended Clipboard, and Material 3 Expressive Styling.**
 
@@ -30,7 +30,7 @@ This project is part of a strict two-repository architecture:
 graph LR
     Upstream["01-UPSTREAM-PIXELBOARD<br/>(Pristine Reference Mirror)"] -.->|"Safe Pull & Diff Inspection"| Dev["02-MY-KEYBOARD<br/>(Independent Development)"]
     Dev --> Scripts["Automation Engine<br/>build.ps1 + sync-upstream.ps1"]
-    Scripts --> Output["Packaged & Signed APK<br/>output/PixelBoard.apk"]
+    Scripts --> Output["Packaged & Signed APK<br/>output/Qwerton.apk"]
 ```
 
 ---
@@ -39,8 +39,8 @@ graph LR
 
 | Metric / Indicator | Value | Notes |
 | :--- | :--- | :--- |
-| **Working Application Name** | `NovaBoard` | Configurable in `keyboard.config.json` |
-| **Application Package ID** | `com.novaboard.app` | Independent side-by-side coexistence |
+| **Working Application Name** | `Qwerton` | Configurable in `keyboard.config.json` |
+| **Application Package ID** | `com.keyboard.qwerton` | Independent side-by-side coexistence |
 | **Current Upstream Baseline** | `PixelBoard v1.3.5` | Verified against Gboard `18.6.3.100` |
 | **Host Development OS** | Windows 11 (Intel Core i5, 16GB RAM) | Lightweight CLI tooling (No Android Studio required) |
 | **Java Toolchain** | OpenJDK 21 LTS | Verified with `build.ps1` |

@@ -22,6 +22,6 @@ And if i dismiss the search after opening the tool (eg by scrolling the list), t
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

@@ -31,6 +31,6 @@ As you know Google add new 3d emoji in their new update, it would be great to ad
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

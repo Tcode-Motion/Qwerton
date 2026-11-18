@@ -60,7 +60,7 @@ The core of PixelBoard's functionality is delivered through programmatic DEX/Sma
    - Searches for Gboard's internal signature verification methods.
    - Replaces the signature check return instruction with `const/4 v0, 0x1` (forcing truth), preventing Gboard from crashing or disabling cloud/AI features when signed with a custom keystore.
 2. **`GboardPackageRenameResourcePatch.kt`**:
-   - Rewrites package references across `AndroidManifest.xml` and resource entries so NovaBoard can coexist side-by-side with official Gboard without package name collision.
+   - Rewrites package references across `AndroidManifest.xml` and resource entries so Qwerton can coexist side-by-side with official Gboard without package name collision.
 3. **`GboardAdvancedVoiceFlagValuePatch.kt`**:
    - Injects overrides into Gboard's internal Phenotype flag management dictionary, enabling Rambler dictation, setting `rambler_dictation_enabled = true`, and bypassing Pixel hardware restrictions.
 4. **`GboardAiWritingToolsFlagValuePatch.kt`**:
@@ -92,7 +92,7 @@ Unlike traditional Android applications that use XML layouts in `res/layout/`, t
 1. **Patch Compilation**:
    `pixelboard-patches/gradlew :patches:buildAndroid` compiles Kotlin patches and the Java extension into `patches/PixelBoard.mpp` (a ZIP archive containing bytecode definitions and an embedded `classes.dex`).
 2. **Patch Application**:
-   `java -jar tools/patcher.jar patch --patches=patches/PixelBoard.mpp --options-file=options.json input/gboard.apk -o output/PixelBoard.apk` applies bytecode modifications.
+   `java -jar tools/patcher.jar patch --patches=patches/PixelBoard.mpp --options-file=options.json input/gboard.apk -o output/Qwerton.apk` applies bytecode modifications.
 3. **Resource Sanitization**:
    `python tools/sanitize_apk_resources.py` inspects binary XMLs. When Morphe's ARSC library modifies attributes incorrectly, the script restores pristine binary XML files from the stock APK, aligns the APK with `zipalign -p 4`, and signs it with `apksigner` using the `pixelboard.keystore`.
 

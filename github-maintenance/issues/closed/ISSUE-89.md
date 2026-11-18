@@ -53,6 +53,6 @@ https://github.com/user-attachments/assets/85c07708-d46b-4864-ba50-df7fd55ca45f
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

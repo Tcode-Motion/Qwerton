@@ -10,7 +10,7 @@
   - Issue #146: Voice typing stops when rotating screen.
   - Issue #165: PR addressing rotation grace period.
   - Issue #148: Keyboard restarts on fold/unfold.
-- **Status in NovaBoard**: **Resolved in v1.3.5 Baseline** via 1500ms rotation grace period state machine.
+- **Status in Qwerton**: **Resolved in v1.3.5 Baseline** via 1500ms rotation grace period state machine.
 
 ---
 
@@ -20,7 +20,7 @@
   - Issue #167: Appends duplicate text instead of replacing when editing mid-sentence.
   - Issue #166: Reinserts clipboard items on dictation start.
   - Issue #158: Voice typing inserts repeated words after punctuation.
-- **Status in NovaBoard**: Partially mitigated in v1.3.5; requires cursor-boundary synchronization.
+- **Status in Qwerton**: Partially mitigated in v1.3.5; requires cursor-boundary synchronization.
 
 ---
 
@@ -30,4 +30,4 @@
   - Issue #154: Voice dictation drifts to Slovak when speaking Czech.
   - Issue #172: Incorrect language recognition in Persian-English voice typing.
   - Issue #95: Bengali-only selector needed.
-- **Status in NovaBoard**: Strict language policy enforced in v1.3.5; PR #169 enhances globe key cycling.
+- **Status in Qwerton**: Strict language policy enforced in v1.3.5; PR #169 enhances globe key cycling.

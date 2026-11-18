@@ -1,4 +1,4 @@
-# ⚖️ NovaBoard: Legal, Licensing & Attribution Compliance Report
+# ⚖️ Qwerton: Legal, Licensing & Attribution Compliance Report
 
 > **Comprehensive copyright audit, copyleft compliance (GPLv3), and proprietary asset boundary analysis.**
 
@@ -9,8 +9,8 @@
 The patch framework and runtime extension are licensed under the **GNU General Public License v3.0 (GPLv3)**:
 
 ```
-NovaBoard - Gboard Enhancement & Custom Keyboard Framework
-Copyright (C) 2026 NovaBoard Contributors
+Qwerton - Gboard Enhancement & Custom Keyboard Framework
+Copyright (C) 2026 Qwerton Contributors
 Based on PixelBoard by Akshay Kadam (@Akshayykadam)
 Based on Gboard patch framework by Jason Wu (@jasonwu1994)
 
@@ -30,7 +30,7 @@ the Free Software Foundation, either version 3 of the License, or
 | **`pixelboard-patches/extensions/`** | GNU GPL-3.0 | Akshay Kadam | Source code must remain open under GPL-3.0. |
 | **`tools/patcher.jar`** | GNU GPL-3.0 | Morphe App / ReVanced Team | Open-source bytecode patch engine. |
 | **`tools/sanitize_apk_resources.py`** | GNU GPL-3.0 | PixelBoard Contributors | Open-source build utility. |
-| **`build.ps1` / `build.sh`** | GNU GPL-3.0 | NovaBoard / PixelBoard Contributors | Build automation scripts. |
+| **`build.ps1` / `build.sh`** | GNU GPL-3.0 | Qwerton / PixelBoard Contributors | Build automation scripts. |
 | **Google Gboard Base APK** | Proprietary | Google LLC | **Proprietary Commercial Binary**. Not covered by GPLv3! |
 | **Google Sans Flex Font** | Proprietary / Google Font License | Google LLC | Embedded keycap font asset. |
 | **Gemini Rambler Speech Models** | Proprietary | Google LLC | Neural weights and on-device split libraries. |
@@ -52,7 +52,7 @@ the Free Software Foundation, either version 3 of the License, or
    - End users provide their own legally obtained stock Gboard APK from Google Play, and the script applies the patches locally on the user's machine.
 3. **Trademark Restrictions**:
    - Do not name your final application "Google Keyboard", "Gboard Mod", or "PixelBoard".
-   - Use an independent, distinctive name (such as `NovaBoard`) and custom app icons.
+   - Use an independent, distinctive name (such as `Qwerton`) and custom app icons.
    - Do not claim official endorsement by Google or Alphabet Inc.
 
 ---
@@ -74,6 +74,6 @@ Acknowledgements & Third-Party Credits:
 
 ## 5. User Privacy & Cloud Data Handling
 
-- **Local-First Operation**: NovaBoard does not introduce any telemetry, user tracking, or keylogging services.
+- **Local-First Operation**: Qwerton does not introduce any telemetry, user tracking, or keylogging services.
 - **Microphone & Speech**: Audio during Rambler voice typing is streamed solely to Android's configured speech service or processed locally on-device.
 - **AI Writing Tools**: In-line proofreading and rewriting requests communicate with Google's Gboard server backend via encrypted HTTPS (`https://`). No personal typing data is intercepted or stored on third-party proxy servers.

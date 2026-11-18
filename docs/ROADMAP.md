@@ -1,4 +1,4 @@
-# 🗺️ NovaBoard: Project Roadmap & Development Milestones
+# 🗺️ Qwerton: Project Roadmap & Development Milestones
 
 > **Staged development roadmap from architectural foundation to full independent keyboard release.**
 
@@ -8,7 +8,7 @@
 
 ```mermaid
 timeline
-    title NovaBoard Development Milestones
+    title Qwerton Development Milestones
     Milestone 1 : Complete Two-Repo Setup : Reverse Engineering Audit : Windows 11 Build Engine : Sync Automation
     Milestone 2 : Brand Identity & Logo : Package ID Finalization : Configurable Naming
     Milestone 3 : Settings UI Redesign : Material 3 Design System : Live Preview Engine
@@ -34,7 +34,7 @@ timeline
 
 ### 🟡 Milestone 2: Independent Branding & Identity (NEXT UP)
 - [ ] Select final project brand name and permanent application logo.
-- [ ] Finalize custom application package name (e.g. `com.novaboard.app`).
+- [ ] Finalize custom application package name (e.g. `com.keyboard.qwerton`).
 - [ ] Update `options.json`, `patches-bundle.json`, and `keyboard.config.json` with final identity.
 - [ ] Design custom adaptive app icon and notification status drawables.
 

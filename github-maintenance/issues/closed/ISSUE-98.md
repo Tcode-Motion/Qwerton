@@ -33,6 +33,6 @@ I'm using Pixel 8 Pro, and in the original app, or in Standard Voice Typing they
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

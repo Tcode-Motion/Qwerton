@@ -38,6 +38,6 @@ This is the one thing that keeps me from using Gboard. It could be a toggle in P
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

@@ -1,4 +1,4 @@
-# 🛡️ NovaBoard: Security Policy & Architecture
+# 🛡️ Qwerton: Security Policy & Architecture
 
 > **Security perimeter definition, secret management, signature bypass mechanics, and vulnerability disclosure.**
 
@@ -6,7 +6,7 @@
 
 ## 1. Secrets & Keystore Management
 
-NovaBoard enforces strict boundaries to ensure private cryptographic keys and credentials are never exposed:
+Qwerton enforces strict boundaries to ensure private cryptographic keys and credentials are never exposed:
 
 ### 1. Keystore Security:
 - The signing keystore is generated at `tools/patcher-data/pixelboard.keystore`.
@@ -14,7 +14,7 @@ NovaBoard enforces strict boundaries to ensure private cryptographic keys and cr
 - For production releases, generate your own private release keystore and store it in an encrypted password manager or CI secret store.
 
 ### 2. Zero Hardcoded API Keys:
-- NovaBoard contains **zero third-party API keys or cloud service tokens** in source code.
+- Qwerton contains **zero third-party API keys or cloud service tokens** in source code.
 - If an optional cloud LLM provider is integrated in future releases (e.g. OpenAI or Anthropic API), keys must be input by the end user via the Settings UI and stored in Android `EncryptedSharedPreferences`.
 
 ---
@@ -27,7 +27,7 @@ Understanding the security implications of `GboardSignatureBypassBytecodePatch.k
 - **Security Perimeter**:
   - The bypass is strictly scoped to Gboard's internal self-check.
   - It does **not** bypass Android OS system-level package signature verification.
-  - Because NovaBoard uses an independent package ID (`com.novaboard.app`), it cannot replace or impersonate the factory Gboard app, protecting the host system from package collision attacks.
+  - Because Qwerton uses an independent package ID (`com.keyboard.qwerton`), it cannot replace or impersonate the factory Gboard app, protecting the host system from package collision attacks.
 
 ---
 
@@ -41,7 +41,7 @@ Understanding the security implications of `GboardSignatureBypassBytecodePatch.k
 
 ## 4. Reporting Security Vulnerabilities
 
-If you identify a security issue, vulnerability, or privacy leak in NovaBoard:
+If you identify a security issue, vulnerability, or privacy leak in Qwerton:
 1. **Do NOT open a public GitHub issue.**
 2. Report the vulnerability privately via GitHub Security Advisories or email the maintainer.
 3. Provide a clear reproduction walkthrough, affected Android versions, and impact analysis.

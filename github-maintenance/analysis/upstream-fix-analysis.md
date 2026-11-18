@@ -1,10 +1,10 @@
 # 🧩 Upstream Fix Audit & Baseline Verification (v1.3.5)
 
-> **Detailed audit of fixes delivered in official PixelBoard releases and their verification status in NovaBoard.**
+> **Detailed audit of fixes delivered in official PixelBoard releases and their verification status in Qwerton.**
 
 ---
 
-| Issue ID | Upstream Commit / PR | Fixed Feature | Verification in NovaBoard Source |
+| Issue ID | Upstream Commit / PR | Fixed Feature | Verification in Qwerton Source |
 | :--- | :--- | :--- | :--- |
 | **#168** | Commit `417ff1f` | Native Split Readiness Gate | Verified in `pixelboard-patches/patches/.../advancedvoice/` |
 | **#165** / **#146**| PR #165 | 1.5s Rotation Grace Period | Verified in `GboardAdvancedVoiceRuntime.java` |

@@ -1,4 +1,4 @@
-# 🐛 NovaBoard: Known Issues, Upstream Quirks & Workarounds
+# 🐛 Qwerton: Known Issues, Upstream Quirks & Workarounds
 
 > **Catalog of known platform behaviors, upstream v1.3.5 quirks, and their documented workarounds.**
 
@@ -8,7 +8,7 @@
 
 ### 1. Stock Gboard Base APK Required for Packaging
 - **Behavior**: `build.ps1` and `build.sh` cannot produce a final `.apk` without a base stock Gboard APK (`input/gboard.apk`).
-- **Cause**: NovaBoard does not compile a keyboard from scratch; it patches Google's official release binary.
+- **Cause**: Qwerton does not compile a keyboard from scratch; it patches Google's official release binary.
 - **Workaround**: Download the official unmodified Gboard release APK (`v18.6.3.1002251336-release-arm64-v8a`) from trusted mirrors (e.g. APKMirror or extracted via `adb pull` from a physical device) and place it at `input/gboard.apk`.
 
 ---
@@ -23,7 +23,7 @@
 ### 3. Local On-Device AI Writing Tools vs Server Backend
 - **Behavior**: On non-Pixel devices (Samsung, Xiaomi, OnePlus, Motorola), AI Writing Tools perform requests over the network via Google's Gboard server backend rather than running purely offline.
 - **Cause**: Google's on-device Gemini Nano engine (Private AICore / Astrea) is physically restricted by Google to Pixel Tensor hardware (Pixel 8 / 9 series).
-- **Status**: The server fallback works reliably across all Android 10+ devices. In Milestone 4, NovaBoard will introduce an optional local LLM bridge (via local Ollama / ONNX).
+- **Status**: The server fallback works reliably across all Android 10+ devices. In Milestone 4, Qwerton will introduce an optional local LLM bridge (via local Ollama / ONNX).
 
 ---
 
@@ -36,7 +36,7 @@
 
 ### 5. Morphe ARSCLib XML Attribute Expansion
 - **Behavior**: Morphe patcher's ARSC library occasionally expands attribute references in binary XMLs (e.g. converting `?` to `?attr/` or escaping characters like `\?123`).
-- **Mitigation in NovaBoard**: Automatically sanitized by `tools/sanitize_apk_resources.py` after patching. The script restores pristine binary XML files directly from the input APK before signing.
+- **Mitigation in Qwerton**: Automatically sanitized by `tools/sanitize_apk_resources.py` after patching. The script restores pristine binary XML files directly from the input APK before signing.
 
 ---
 

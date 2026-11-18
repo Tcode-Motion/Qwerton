@@ -1,6 +1,6 @@
 # 🧠 Deep Technical Issue Analysis & Architecture Impact
 
-> **Comprehensive domain-by-domain assessment of open community issues against NovaBoard's decoupled architecture.**
+> **Comprehensive domain-by-domain assessment of open community issues against Qwerton's decoupled architecture.**
 
 ---
 

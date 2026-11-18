@@ -18,6 +18,6 @@ Hey bro, I request you to please work on a Windows version of it. It would be go
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

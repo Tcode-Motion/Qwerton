@@ -1,12 +1,12 @@
-# 🎨 NovaBoard: UI/UX Redesign Inventory & Design System Specification
+# 🎨 Qwerton: UI/UX Redesign Inventory & Design System Specification
 
-> **Comprehensive UI inventory, screen flow analysis, and modern design system foundation for NovaBoard's redesign.**
+> **Comprehensive UI inventory, screen flow analysis, and modern design system foundation for Qwerton's redesign.**
 
 ---
 
 ## 1. UI Screen & Component Inventory
 
-| Screen / Component | Existing Upstream State | Issues & Critique | Redesign Direction (NovaBoard) |
+| Screen / Component | Existing Upstream State | Issues & Critique | Redesign Direction (Qwerton) |
 | :--- | :--- | :--- | :--- |
 | **1. First Launch & Setup** | System default IME dialog | Utilitarian, jarring step-by-step | Multi-stage illustrated card wizard with live status indicators |
 | **2. Onboarding Flow** | None (direct into settings) | No introduction to Rambler or AI | 3-step carousel: Enable -> Select -> Try Natural Voice |
@@ -26,7 +26,7 @@
 
 ---
 
-## 2. NovaBoard Design System Foundation
+## 2. Qwerton Design System Foundation
 
 ### 1. Typography Hierarchy
 Utilizes **Google Sans Flex** variable font:

@@ -25,6 +25,6 @@ I don’t have a Pixel phone. Is there any way to bypass this restriction and ge
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

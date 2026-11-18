@@ -18,6 +18,6 @@ I was correcting the word "receber" (to receive), deleting the ending to make it
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

@@ -1,4 +1,4 @@
-# 📱 NovaBoard: Project Overview & Executive Summary
+# 📱 Qwerton: Project Overview & Executive Summary
 
 > **An Independent, High-Performance Android Keyboard Platform**  
 > *Built upon the reverse-engineered and enhanced Gboard v18.6.3 patch architecture with upstream PixelBoard synchronization.*
@@ -7,9 +7,9 @@
 
 ## 🎯 Executive Summary
 
-**NovaBoard** (working project title) is an independent Android keyboard project designed to deliver a modern, AI-enhanced, and privacy-respecting typing experience on Android 10 through Android 16 (API 29–36). 
+**Qwerton** (working project title) is an independent Android keyboard project designed to deliver a modern, AI-enhanced, and privacy-respecting typing experience on Android 10 through Android 16 (API 29–36). 
 
-Instead of rebuilding a raw input method from scratch—which typically lacks mature multilingual dictionaries, next-word neural language models, glide typing algorithms, and platform stability—NovaBoard employs an **advanced bytecode enhancement and runtime injection architecture**. It leverages Google's flagship Gboard keyboard engine (`com.google.android.inputmethod.latin`) as its underlying base input engine while decoupling and liberating:
+Instead of rebuilding a raw input method from scratch—which typically lacks mature multilingual dictionaries, next-word neural language models, glide typing algorithms, and platform stability—Qwerton employs an **advanced bytecode enhancement and runtime injection architecture**. It leverages Google's flagship Gboard keyboard engine (`com.google.android.inputmethod.latin`) as its underlying base input engine while decoupling and liberating:
 - Gemini Rambler natural voice dictation (filtering filler words like *"um"* and *"ah"* without requiring root or Pixel hardware).
 - In-line AI writing tools (rephrase, proofread, concise, professional, emotive tone adjustments).
 - Extended clipboard retention (custom retention times up to 30 days, 100-item history, Samsung & Vivo clipboard sync).
@@ -21,7 +21,7 @@ Instead of rebuilding a raw input method from scratch—which typically lacks ma
 
 ## 🏗️ System Architecture at a Glance
 
-NovaBoard operates as a **two-repository ecosystem**:
+Qwerton operates as a **two-repository ecosystem**:
 
 ```mermaid
 graph TB
@@ -46,7 +46,7 @@ graph TB
     Sync_Engine --> Core_Patches
     Custom_Config --> Runtime_Ext
     Core_Patches & Runtime_Ext --> Build_Win
-    Build_Win --> Output_APK["Packaged & Signed APK<br/>(output/NovaBoard.apk)"]
+    Build_Win --> Output_APK["Packaged & Signed APK<br/>(output/Qwerton.apk)"]
 ```
 
 ---
@@ -55,8 +55,8 @@ graph TB
 
 | Metric / Attribute | Value / Status | Notes |
 | :--- | :--- | :--- |
-| **Project Working Name** | `NovaBoard` | Configurable in `keyboard.config.json` |
-| **Target Package ID** | `com.novaboard.app` | Independent side-by-side coexistence |
+| **Project Working Name** | `Qwerton` | Configurable in `keyboard.config.json` |
+| **Target Package ID** | `com.keyboard.qwerton` | Independent side-by-side coexistence |
 | **Upstream Baseline** | `PixelBoard v1.3.5` | Upstream tag `1.3.5` (commit `4b4e48d`) |
 | **Target Base Gboard** | `18.6.3.1002251336-release-arm64-v8a` | Official Google release base APK |
 | **Supported Android Versions** | Android 10 – Android 16 (API 29–36) | Enforced via manifest clamping |

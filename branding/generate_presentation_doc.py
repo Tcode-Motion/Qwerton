@@ -19,7 +19,7 @@ def generate_markdown():
     lines.append("# QWERTON: BRAND IDENTITY SYSTEM & LOGO CONCEPT PRESENTATION")
     lines.append("## Stage 1: Identity Audit & Concept Design Sheet\n")
     lines.append("**Target App Name:** `Qwerton`  ")
-    lines.append("**Target Package / Application ID:** `com.kywboard`  ")
+    lines.append("**Target Package / Application ID:** `com.keyboard.qwerton`  ")
     lines.append("**Status:** Review & Selection Phase (**Hard Hold Active** — No production icons or packages replaced until user selection)  ")
     lines.append("**Target Environment:** Android 10 - 16+ (Material You Adaptive Icons, Themed Vector Icons, Subpixel OLED Displays)\n")
     lines.append("---\n")
@@ -30,16 +30,16 @@ def generate_markdown():
     audit_table = """
 | Subsystem / Location | Current Value / State | Target Stage 2 Value | Mechanism & Impact |
 | :--- | :--- | :--- | :--- |
-| **`keyboard.config.json`** | `"appName": "PixelBoard"`, `"applicationId": "com.google.android.inputmethod.latin"` | `"appName": "Qwerton"`, `"applicationId": "com.kywboard"` | Master configuration file driving dynamic builds via `build.ps1 -ApplyConfig`. |
-| **`options.json`** (`pixelboard-patches/...`) | `"app_display_name": "PixelBoard"`, `"package_name": "com.google.android.inputmethod.latin"` | `"app_display_name": "Qwerton"`, `"package_name": "com.kywboard"` | Controls default patch options in the Morphe patcher engine during APK reconstitution. |
+| **`keyboard.config.json`** | `"appName": "PixelBoard"`, `"applicationId": "com.google.android.inputmethod.latin"` | `"appName": "Qwerton"`, `"applicationId": "com.keyboard.qwerton"` | Master configuration file driving dynamic builds via `build.ps1 -ApplyConfig`. |
+| **`options.json`** (`pixelboard-patches/...`) | `"app_display_name": "PixelBoard"`, `"package_name": "com.google.android.inputmethod.latin"` | `"app_display_name": "Qwerton"`, `"package_name": "com.keyboard.qwerton"` | Controls default patch options in the Morphe patcher engine during APK reconstitution. |
 | **`Constants.kt`** (`pixelboard-patches/...`) | `APP_NAME = "PixelBoard"`, `PATCH_VERSION = "v1.4.0"` | `APP_NAME = "Qwerton"`, `PATCH_VERSION = "v2.0.0-qwerton"` | Central Kotlin constants referenced across patch logic and logging. |
-| **`GboardPackageRenameResourcePatch.kt`** | Default package option `com.google.android.inputmethod.latin` | Default package option `com.kywboard` | Replaces Android package identity, updates `<manifest package="...">`, renames content provider authorities (`.inputcontent`, `.fileprovider`), and replaces icons. |
+| **`GboardPackageRenameResourcePatch.kt`** | Default package option `com.google.android.inputmethod.latin` | Default package option `com.keyboard.qwerton` | Replaces Android package identity, updates `<manifest package="...">`, renames content provider authorities (`.inputcontent`, `.fileprovider`), and replaces icons. |
 | **Launcher Icons: Mipmap Folders** (`.../icons/mipmap-*`) | Legacy PixelBoard icon PNGs (mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi) | Generated rasterized PNGs of selected Qwerton logo at exact density scales | Applied to legacy Android launcher home screens and settings lists. |
 | **Adaptive Foreground Vector** (`.../icons/drawable_0x7f080516.xml`) | Legacy PixelBoard vector drawable | Android XML vector `<vector>` of selected Qwerton foreground glyph (108x108dp viewport) | Primary adaptive icon layer rendered on Android 8.0+ devices. |
 | **Adaptive Background Vector** (`.../icons/drawable/ic_launcher_background.xml`) | Dark gradient `#1E1F22` | Coordinated Qwerton background plane / radial underglow | Background layer for adaptive squircle/circle clipping. |
 | **Monochrome Themed Icon** (`.../icons/drawable/ic_launcher_monochrome.xml`) | Legacy single-color vector | Pure monochrome vector of selected Qwerton glyph | Powers Android 13+ dynamic Material You launcher icon theming. |
 | **Settings Strings** (`.../gboard_settings_text.xml`) | `"PixelBoard Settings"`, `"PixelBoard is a modified..."` | `"Qwerton Settings"`, `"Qwerton is an independent Android keyboard..."` | In-app settings preferences header, about dialog, and feature descriptions. |
-| **`build.ps1` & `build.sh`** | Default `-TargetPackage "com.google.android.inputmethod.latin"`, `-AppName "PixelBoard"` | Default `-TargetPackage "com.kywboard"`, `-AppName "Qwerton"` | Host build scripts orchestration. |
+| **`build.ps1` & `build.sh`** | Default `-TargetPackage "com.google.android.inputmethod.latin"`, `-AppName "PixelBoard"` | Default `-TargetPackage "com.keyboard.qwerton"`, `-AppName "Qwerton"` | Host build scripts orchestration. |
 | **`README.md` & Root Documentation** | PixelBoard references and documentation | Qwerton standalone branding and setup instructions | Public repository documentation. |
 """
     lines.append(audit_table)
@@ -116,7 +116,7 @@ def generate_markdown():
     lines.append("Once you confirm your choice, we will immediately initiate **Stage 2: Full Application of Identity & Packaging**:\n")
     lines.append("1. Generate full density mipmap icon drawables (`mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`).\n")
     lines.append("2. Generate Android Adaptive Icon XML (`ic_launcher_foreground.xml`, `ic_launcher_background.xml`, `ic_launcher_monochrome.xml`).\n")
-    lines.append("3. Update `keyboard.config.json` with app name `Qwerton` and package ID `com.kywboard`.\n")
+    lines.append("3. Update `keyboard.config.json` with app name `Qwerton` and package ID `com.keyboard.qwerton`.\n")
     lines.append("4. Update `options.json`, `Constants.kt`, and `gboard_settings_text.xml`.\n")
     lines.append("5. Build, verify, and package the release.\n")
 

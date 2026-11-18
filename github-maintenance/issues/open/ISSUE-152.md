@@ -45,6 +45,6 @@ Guys, I can’t install the PixelBoard 1.3.4 update. The message “There was a 
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

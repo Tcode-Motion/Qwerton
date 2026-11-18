@@ -25,6 +25,6 @@ I want to describe an issue when the spell check turns on by itself. I turn it o
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Yes
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Yes
 - **Action Required**: Review for selective fix/adaptation

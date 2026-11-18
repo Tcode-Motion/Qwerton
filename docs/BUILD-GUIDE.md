@@ -1,4 +1,4 @@
-# 🔨 NovaBoard: Windows 11 Build & Compilation Guide
+# 🔨 Qwerton: Windows 11 Build & Compilation Guide
 
 > **Lightweight, command-line build instructions optimized for Windows 11 without requiring Android Studio.**
 
@@ -6,14 +6,14 @@
 
 ## 💻 Hardware & Host Specifications
 
-NovaBoard's build system is specifically optimized for lightweight developer workstations:
+Qwerton's build system is specifically optimized for lightweight developer workstations:
 - **Host OS**: Windows 11 Home / Pro (x64)
 - **Processor**: Intel Core i5-1334U (10 cores, 12 threads)
 - **Memory**: 16 GB RAM
 - **Graphics**: Intel Iris Xe Integrated Graphics (No dedicated GPU needed)
 - **Storage**: SSD Recommended (~2 GB free space for Android SDK build-tools and Gradle caches)
 
-Because NovaBoard utilizes bytecode patching and pre-compiled runtime extensions rather than compiling hundreds of AOSP C++ source files, **builds execute in seconds rather than minutes**, consuming negligible CPU and RAM!
+Because Qwerton utilizes bytecode patching and pre-compiled runtime extensions rather than compiling hundreds of AOSP C++ source files, **builds execute in seconds rather than minutes**, consuming negligible CPU and RAM!
 
 ---
 
@@ -89,16 +89,16 @@ To apply the patches and generate the final APK:
 1. **Keystore Generation**: Automatically creates a 2048-bit RSA release keystore at `tools\patcher-data\pixelboard.keystore` if one does not already exist.
 2. **Bytecode Patching (`patcher.jar`)**:
    - Strips unused ABIs, retaining only `arm64-v8a`.
-   - Modifies Gboard's DEX to inject signature bypass and rename package to `com.novaboard.app`.
+   - Modifies Gboard's DEX to inject signature bypass and rename package to `com.keyboard.qwerton`.
    - Injects the compiled extension (`.rve`) into the APK.
 3. **Resource Sanitization (`sanitize_apk_resources.py`)**:
    - Scans binary XML resources.
    - Restores pristine stock XML files that were re-encoded by Morphe's ARSC library.
-   - Preserves custom NovaBoard drawables and settings activities.
+   - Preserves custom Qwerton drawables and settings activities.
 4. **4-Byte Alignment (`zipalign`)**: Aligns uncompressed resources on 4-byte boundaries for zero-copy memory mapping on Android.
 5. **APK Signing (`apksigner`)**: Signs the APK with APK Signature Scheme v2 and v3.
 6. **Output Delivery**: Places the final, ready-to-install APK at:
-   - `output/PixelBoard.apk` (or versioned `output/PixelBoard-18.6.3.apk`).
+   - `output/Qwerton.apk` (or versioned `output/PixelBoard-18.6.3.apk`).
 
 ---
 
@@ -111,6 +111,6 @@ adb install -r output\PixelBoard.apk
 ```
 Then on your phone:
 1. Go to **Settings > System > Languages & input > On-screen keyboard**.
-2. Toggle **NovaBoard** ON.
-3. Select **NovaBoard** as your default keyboard.
-4. Tap the **⚙️ Gear icon** in the keyboard suggestion strip to access the custom NovaBoard settings dashboard!
+2. Toggle **Qwerton** ON.
+3. Select **Qwerton** as your default keyboard.
+4. Tap the **⚙️ Gear icon** in the keyboard suggestion strip to access the custom Qwerton settings dashboard!

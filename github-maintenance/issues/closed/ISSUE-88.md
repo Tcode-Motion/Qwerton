@@ -36,6 +36,6 @@ I noticed this bug as from either [this update](https://github.com/Akshayykadam/
 
 ---
 
-## NovaBoard Impact Assessment
-- **Affects NovaBoard**: Resolved in Baseline
+## Qwerton Impact Assessment
+- **Affects Qwerton**: Resolved in Baseline
 - **Action Required**: Monitor for regression

@@ -1,4 +1,4 @@
-# 📊 NovaBoard GitHub Maintenance & Issue Dashboard
+# 📊 Qwerton GitHub Maintenance & Issue Dashboard
 
 > **Real-time synchronized audit of all 155 upstream issues and 18 pull requests.**  
 > *Last Ingestion: 2026-11-18 18:26:46*
@@ -27,7 +27,7 @@
 | :--- | :--- | :--- |
 | **Confirmed Bug** | 18 | High priority investigation for maintenance branch |
 | **Potential Bug** | 36 | Triage and attempt reproduction |
-| **Feature Request** | 66 | Catalog for NovaBoard roadmap evaluation |
+| **Feature Request** | 66 | Catalog for Qwerton roadmap evaluation |
 | **Compatibility Issue** | 19 | OEM & Android version specific tracking |
 | **Performance Issue** | 0 | Latency and memory audits |
 | **Security Issue** | 0 | Immediate code path inspection |

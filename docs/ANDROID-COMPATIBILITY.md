@@ -1,4 +1,4 @@
-# 📱 NovaBoard: Android Compatibility Matrix & Device Ecosystem
+# 📱 Qwerton: Android Compatibility Matrix & Device Ecosystem
 
 > **Supported Android platform versions, CPU architectures, OEM skins, and compatibility traits.**
 
@@ -40,7 +40,7 @@
 - **AI Writing Tools**: Proofreading and rewriting execute with near-zero latency.
 
 ### 2. Samsung One UI (Galaxy S / Z / A series)
-- **Clipboard Sync**: Samsung's proprietary clipboard daemon often clears third-party clipboard hooks. NovaBoard integrates `GboardClipboardSyncPatch.kt` to ensure clipboard items sync cleanly with Samsung One UI.
+- **Clipboard Sync**: Samsung's proprietary clipboard daemon often clears third-party clipboard hooks. Qwerton integrates `GboardClipboardSyncPatch.kt` to ensure clipboard items sync cleanly with Samsung One UI.
 - **One Hand Mode**: Fully compatible with Samsung's floating and one-handed keyboard modes.
 - **Secure Folder**: Coexists cleanly inside and outside Samsung Secure Folder.
 
@@ -48,14 +48,14 @@
 - **Background Retention**: Vivo's aggressive memory management previously killed the clipboard retention daemon. Upstream v1.3.5 includes custom lifecycle keepers ensuring 24h+ clipboard retention.
 
 ### 4. Xiaomi MIUI / HyperOS
-- **Auto-Start Permission**: Ensure NovaBoard is granted "Autostart" in **Settings > Apps > Permissions** so the keyboard service is not killed when battery saver is active.
-- **Secure Keyboard for Passwords**: HyperOS includes a "Secure Keyboard" feature for entering passwords; NovaBoard gracefully yields when secure pin input is required.
+- **Auto-Start Permission**: Ensure Qwerton is granted "Autostart" in **Settings > Apps > Permissions** so the keyboard service is not killed when battery saver is active.
+- **Secure Keyboard for Passwords**: HyperOS includes a "Secure Keyboard" feature for entering passwords; Qwerton gracefully yields when secure pin input is required.
 
 ---
 
 ## 4. Input Method Service (IME) Coexistence Architecture
 
-NovaBoard is engineered to install as an independent application ID (`com.novaboard.app`). Because Android's `InputMethodManagerService` identifies input methods strictly by their package name and component declaration:
+Qwerton is engineered to install as an independent application ID (`com.keyboard.qwerton`). Because Android's `InputMethodManagerService` identifies input methods strictly by their package name and component declaration:
 - You do **not** need to disable or uninstall your factory Gboard or OEM keyboard.
 - Both keyboards appear side-by-side in Android's **Languages & input > On-screen keyboard** menu.
-- You can switch between NovaBoard and your stock keyboard instantly using Android's keyboard switcher button in the navigation bar.
+- You can switch between Qwerton and your stock keyboard instantly using Android's keyboard switcher button in the navigation bar.
