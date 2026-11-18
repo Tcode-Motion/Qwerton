@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120">
+  <rect width="360" height="120" rx="24" fill="#121418"/>
+  <g transform="translate(16, 8) scale(0.85)">
+    
+            <!-- Outer Keycap Contour -->
+            <rect x="18" y="18" width="84" height="84" rx="20" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Inner Spherical Concave Dish -->
+            <circle cx="58" cy="58" r="24" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="120 20"/>
+            <!-- Tactile Ridge Tail -->
+            <path d="M72 72 L90 90" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+        
+  </g>
+  <text x="124" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+        font-size="44" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF">Qwerton</text>
+  <text x="126" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+        font-size="13" font-weight="500" letter-spacing="1.5" fill="#F59E0B" text-transform="uppercase">Android Keyboard</text>
+</svg>

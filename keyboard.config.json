@@ -1,0 +1,53 @@
+{
+  "$schema": "./docs/schemas/keyboard.config.schema.json",
+  "project": {
+    "displayName": "Qwerton",
+    "internalIdentifier": "qwerton",
+    "targetPackageName": "com.keyboard.qwerton",
+    "version": "1.0.0-dev",
+    "upstreamBaseVersion": "1.3.5",
+    "targetGboardVersion": "18.6.3.1002251336-release-arm64-v8a",
+    "targetAbi": "arm64-v8a",
+    "minSdk": 29,
+    "targetSdk": 36
+  },
+  "branding": {
+    "appName": "Qwerton",
+    "applicationId": "com.keyboard.qwerton",
+    "companyOrAuthor": "Qwerton Keyboard Project",
+    "accentColor": "#00C2FF",
+    "supportsMaterial3Expressive": true,
+    "status": "Official Rebrand"
+  },
+  "patches": {
+    "packageRename": {
+      "enabled": true,
+      "customAppName": "Qwerton",
+      "customPackageName": "com.keyboard.qwerton"
+    },
+    "signatureBypass": {
+      "enabled": true
+    },
+    "advancedVoiceTyping": {
+      "enabled": true,
+      "ramblerDictation": true,
+      "rotationGracePeriodMs": 1500
+    },
+    "aiWritingTools": {
+      "enabled": true,
+      "serverBackend": "gboard_server",
+      "tones": ["Professional", "Casual", "Concise", "Emotive"]
+    },
+    "extendedClipboard": {
+      "enabled": true,
+      "defaultRetention": "24h",
+      "historyCap": 100
+    },
+    "keyboardStyling": {
+      "roundedKeys": true,
+      "googleSansFlex": true,
+      "vibrantEmojiScaling": true,
+      "undoSuggestionChip": true
+    }
+  }
+}

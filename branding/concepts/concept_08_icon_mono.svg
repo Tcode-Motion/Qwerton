@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#000000"/>
+  
+            <!-- Inner Pulse Core -->
+            <circle cx="56" cy="56" r="14" fill="#FFFFFF"/>
+            <!-- Intermediate Waveform Arc -->
+            <path d="M34 56 A22 22 0 1 1 78 56" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+            <!-- Outer Acoustic Wave Arc with Q Egress -->
+            <path d="M22 56 A34 34 0 1 1 90 56 A34 34 0 0 1 76 82" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+            <!-- Wave Discharge Tail -->
+            <path d="M74 74 L90 90" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>

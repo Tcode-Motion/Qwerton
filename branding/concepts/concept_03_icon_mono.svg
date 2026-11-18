@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#000000"/>
+  
+            <!-- Key 1 (Top-Left) -->
+            <rect x="22" y="22" width="32" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="5"/>
+            <!-- Key 2 (Top-Right) -->
+            <rect x="66" y="22" width="32" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="5"/>
+            <!-- Key 3 (Bottom-Left) -->
+            <rect x="22" y="66" width="32" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="5"/>
+            <!-- Actuated Key 4 (Rotated Accent forming Q tail) -->
+            <g transform="translate(82, 82) rotate(45) translate(-16, -16)">
+                <rect x="0" y="0" width="32" height="32" rx="9" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3"/>
+            </g>
+        
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#050811"/>
+  
+            <!-- Optical Switch Chasis -->
+            <rect x="22" y="22" width="76" height="76" rx="20" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Light Beam Emitter & Receiver Pins -->
+            <circle cx="34" cy="50" r="4" fill="#00B0FF"/>
+            <circle cx="86" cy="50" r="4" fill="#00B0FF"/>
+            <!-- Actuation Laser Beam cutting through as Q Tail -->
+            <path d="M34 50 H52 L76 74 L92 90" fill="none" stroke="#00B0FF" stroke-width="6.5" stroke-linecap="round"/>
+        
+</svg>

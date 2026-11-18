@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120">
+  <rect width="360" height="120" rx="24" fill="#0A0A0C"/>
+  <g transform="translate(16, 8) scale(0.85)">
+    
+            <!-- Outer Solid Q Bowl with cutaway -->
+            <rect x="20" y="20" width="80" height="80" rx="22" fill="#FFFFFF"/>
+            <!-- Negative Space W inscribed in center -->
+            <path d="M38 38 L46 68 L56 46 L66 68 L74 38" fill="none" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Positive Tail Cutout -->
+            <path d="M72 72 L94 94" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
+        
+  </g>
+  <text x="124" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+        font-size="44" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF">Qwerton</text>
+  <text x="126" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+        font-size="13" font-weight="500" letter-spacing="1.5" fill="#2563EB" text-transform="uppercase">Android Keyboard</text>
+</svg>

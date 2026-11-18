@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#080C14"/>
+  
+            <!-- Fluid Swipe Motion Loop -->
+            <path d="M60 22 C38 22 22 38 22 60 C22 82 38 98 60 98 C72 98 83 92 90 82 C94 77 98 69 98 60 C98 38 82 22 60 22 Z" 
+                  fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+            <!-- Kinetic Egress Strike -->
+            <path d="M52 52 L88 88" stroke="#00F2FE" stroke-width="8.5" stroke-linecap="round"/>
+            <!-- Speed Accent Dots representing key touchpoints -->
+            <circle cx="40" cy="38" r="3.5" fill="#00F2FE"/>
+            <circle cx="78" cy="38" r="3.5" fill="#00F2FE"/>
+        
+</svg>

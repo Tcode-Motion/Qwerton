@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0;
+    padding: 40px;
+    background: #0B0F19;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #F8FAFC;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .header h1 {
+    font-size: 32px;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+  }
+  .header p {
+    font-size: 16px;
+    color: #94A3B8;
+    margin: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #131B2E;
+    border: 1px solid #1E293B;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .card.featured {
+    border: 2px solid #00D2FF;
+    background: #12213D;
+  }
+  .badge {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #38BDF8;
+    margin-bottom: 12px;
+  }
+  .badge.ref {
+    color: #F59E0B;
+  }
+  .icon-wrap {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 16px;
+  }
+  .icon-wrap svg {
+    width: 100%;
+    height: 100%;
+  }
+  .title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .sub {
+    font-size: 13px;
+    color: #94A3B8;
+    text-align: center;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>QWERTON LOGO SELECTION MATRIX</h1>
+    <p>13 Independent Brand Identity Concepts &middot; Package: com.keyboard.qwerton</p>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="badge">CONCEPT 01</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#0D0F14"/>
+  
+            <rect x="18" y="18" width="84" height="84" rx="24" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+            <!-- Tactile cross stem inside keycap -->
+            <path d="M60 38 V62 M48 50 H72" stroke="#00F2FE" stroke-width="7" stroke-linecap="round"/>
+            <!-- Stem diagonal actuator forming Q tail -->
+            <path d="M66 66 L86 86" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>
+        
+</svg>
+      </div>
+      <div class="title">The Mechanical Keystem</div>
+      <div class="sub">Switch Cross-Stem & Precision Keycap Frame</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 02</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#0B0E17"/>
+  
+            <!-- Hexagonal Key 1 (Top Left) -->
+            <path d="M42 22 L62 22 L72 39 L62 56 L42 56 L32 39 Z" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round"/>
+            <!-- Hexagonal Key 2 (Lower Right Key forming Q body) -->
+            <path d="M58 48 L78 48 L88 65 L78 82 L58 82 L48 65 Z" fill="none" stroke="#38BDF8" stroke-width="6.5" stroke-linejoin="round"/>
+            <!-- Connecting Velocity Stroke / Q-Tail -->
+            <path d="M74 78 L92 92" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>
+      </div>
+      <div class="title">The Horizon Hex-Cluster</div>
+      <div class="sub">QWERTY Ergonomic Topology</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 03</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#121316"/>
+  
+            <!-- Key 1 (Top-Left) -->
+            <rect x="22" y="22" width="32" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="5"/>
+            <!-- Key 2 (Top-Right) -->
+            <rect x="66" y="22" width="32" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="5"/>
+            <!-- Key 3 (Bottom-Left) -->
+            <rect x="22" y="66" width="32" height="32" rx="9" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="5"/>
+            <!-- Actuated Key 4 (Rotated Accent forming Q tail) -->
+            <g transform="translate(82, 82) rotate(45) translate(-16, -16)">
+                <rect x="0" y="0" width="32" height="32" rx="9" fill="#059669" stroke="#059669" stroke-width="3"/>
+            </g>
+        
+</svg>
+      </div>
+      <div class="title">The Modular Matrix</div>
+      <div class="sub">Isometric Tactile Keycap Grid</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 04</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#09090B"/>
+  
+            <!-- Keycap Loop -->
+            <rect x="20" y="20" width="76" height="76" rx="24" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+            <!-- Vertical Text Insertion Caret -->
+            <rect x="55" y="34" width="8" height="32" rx="4" fill="#C4B5FD"/>
+            <!-- Terminal Beam extending to form Q-tail -->
+            <path d="M68 68 L88 88" stroke="#C4B5FD" stroke-width="8.5" stroke-linecap="round"/>
+            <circle cx="88" cy="88" r="4" fill="#FFFFFF"/>
+        
+</svg>
+      </div>
+      <div class="title">The Terminal Cursor</div>
+      <div class="sub">Precision Keycap + Active Text Caret</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 05</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#080C14"/>
+  
+            <!-- Fluid Swipe Motion Loop -->
+            <path d="M60 22 C38 22 22 38 22 60 C22 82 38 98 60 98 C72 98 83 92 90 82 C94 77 98 69 98 60 C98 38 82 22 60 22 Z" 
+                  fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+            <!-- Kinetic Egress Strike -->
+            <path d="M52 52 L88 88" stroke="#00F2FE" stroke-width="8.5" stroke-linecap="round"/>
+            <!-- Speed Accent Dots representing key touchpoints -->
+            <circle cx="40" cy="38" r="3.5" fill="#00F2FE"/>
+            <circle cx="78" cy="38" r="3.5" fill="#00F2FE"/>
+        
+</svg>
+      </div>
+      <div class="title">The Glide Path</div>
+      <div class="sub">Continuous Swipe Typing Trajectory</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 06</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#121418"/>
+  
+            <!-- Outer Keycap Contour -->
+            <rect x="18" y="18" width="84" height="84" rx="20" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Inner Spherical Concave Dish -->
+            <circle cx="58" cy="58" r="24" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="120 20"/>
+            <!-- Tactile Ridge Tail -->
+            <path d="M72 72 L90 90" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>
+      </div>
+      <div class="title">The Tactile Dish</div>
+      <div class="sub">Sculpted Keycap Concave Geometry</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 07</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#0E1118"/>
+  
+            <!-- Wide Key Profile Base -->
+            <path d="M22 36 C22 26 30 20 40 20 H80 C90 20 98 26 98 36 V64 C98 74 90 80 80 80 H40 C30 80 22 74 22 64 Z" 
+                  fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Shift Arrow Glyphic Counter -->
+            <path d="M46 54 L60 40 L74 54 M60 40 V66" fill="none" stroke="#E0F2FE" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Distinctive Return Tail -->
+            <path d="M78 78 L92 92" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>
+      </div>
+      <div class="title">The Shift Matrix</div>
+      <div class="sub">Modifier Key Proportions & Actuator</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 08</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#090D16"/>
+  
+            <!-- Inner Pulse Core -->
+            <circle cx="56" cy="56" r="14" fill="#8B5CF6"/>
+            <!-- Intermediate Waveform Arc -->
+            <path d="M34 56 A22 22 0 1 1 78 56" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+            <!-- Outer Acoustic Wave Arc with Q Egress -->
+            <path d="M22 56 A34 34 0 1 1 90 56 A34 34 0 0 1 76 82" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+            <!-- Wave Discharge Tail -->
+            <path d="M74 74 L90 90" stroke="#8B5CF6" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>
+      </div>
+      <div class="title">The Haptic Pulse</div>
+      <div class="sub">Acoustic Keystroke Waveform</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 09</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#0A0A0C"/>
+  
+            <!-- Outer Solid Q Bowl with cutaway -->
+            <rect x="20" y="20" width="80" height="80" rx="22" fill="#FFFFFF"/>
+            <!-- Negative Space W inscribed in center -->
+            <path d="M38 38 L46 68 L56 46 L66 68 L74 38" fill="none" stroke="#2563EB" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Positive Tail Cutout -->
+            <path d="M72 72 L94 94" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>
+      </div>
+      <div class="title">Negative Space Interlock</div>
+      <div class="sub">Q + W Dual Monogram</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 10</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#111215"/>
+  
+            <!-- Perfect Geometric Ring -->
+            <circle cx="58" cy="54" r="32" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+            <!-- Decoupled Precision Tail Block -->
+            <path d="M68 64 L86 82 H72 L58 68 Z" fill="#60A5FA"/>
+        
+</svg>
+      </div>
+      <div class="title">Geometric Typecraft</div>
+      <div class="sub">Engineered Neo-Grotesque Glyph</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 11</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#050811"/>
+  
+            <!-- Optical Switch Chasis -->
+            <rect x="22" y="22" width="76" height="76" rx="20" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Light Beam Emitter & Receiver Pins -->
+            <circle cx="34" cy="50" r="4" fill="#00B0FF"/>
+            <circle cx="86" cy="50" r="4" fill="#00B0FF"/>
+            <!-- Actuation Laser Beam cutting through as Q Tail -->
+            <path d="M34 50 H52 L76 74 L92 90" fill="none" stroke="#00B0FF" stroke-width="6.5" stroke-linecap="round"/>
+        
+</svg>
+      </div>
+      <div class="title">Optical Switch Matrix</div>
+      <div class="sub">Infrared Light-Beam Actuation</div>
+    </div>
+
+    <div class="card">
+      <div class="badge">CONCEPT 12</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#0D0E12"/>
+  
+            <!-- Top Keycap Facet -->
+            <path d="M32 24 H78 C84 24 90 30 90 36 V72 C90 80 82 86 74 86 H32 C24 86 18 80 18 72 V36 C18 30 24 24 32 24 Z" 
+                  fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Prism Light Edge Refraction -->
+            <path d="M48 40 H68 C72 40 76 44 76 48 V64 C76 68 72 72 68 72 H48 C44 72 40 68 40 64 V48 C40 44 44 40 48 40 Z" 
+                  fill="#C7D2FE" fill-opacity="0.25" stroke="#C7D2FE" stroke-width="4.5"/>
+            <!-- Prismatic Tail Ray -->
+            <path d="M70 70 L90 90" stroke="#C7D2FE" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>
+      </div>
+      <div class="title">The Obsidian Prism</div>
+      <div class="sub">Architectural Beveled Keycap</div>
+    </div>
+
+    <div class="card featured">
+      <div class="badge ref">CONCEPT 13 (USER REFERENCE HOMAGE)</div>
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#080D1A"/>
+  
+            <!-- Subtle keyboard baseline keys in background -->
+            <rect x="14" y="94" width="18" height="12" rx="3" fill="none" stroke="#00D2FF" stroke-width="1.5" stroke-opacity="0.35"/>
+            <rect x="36" y="94" width="18" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.25"/>
+            <rect x="58" y="94" width="26" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.25"/>
+            <rect x="88" y="94" width="18" height="12" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.25"/>
+            <!-- 3D Keycap Shadow / Depth Bevel -->
+            <rect x="24" y="24" width="72" height="68" rx="20" fill="#0077FF" fill-opacity="0.7"/>
+            <!-- Main Elevated Keycap Face -->
+            <rect x="24" y="16" width="72" height="68" rx="20" fill="#FFFFFF"/>
+            <!-- Bold Q Bowl Inside Keycap -->
+            <circle cx="58" cy="48" r="18" fill="none" stroke="#0F172A" stroke-width="8.5"/>
+            <!-- Electric Cyan Angled Wedge Tail -->
+            <polygon points="62,54 82,74 69,74 54,59" fill="#00D2FF"/>
+        
+</svg>
+      </div>
+      <div class="title">The Illuminated Hyper-Keycap</div>
+      <div class="sub">User Reference Homage: 3D Tactile Keycap + Cyan Wedge Tail</div>
+    </div>
+
+  </div>
+</body>
+</html>

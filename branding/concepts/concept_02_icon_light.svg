@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#F1F5F9"/>
+  
+            <!-- Hexagonal Key 1 (Top Left) -->
+            <path d="M42 22 L62 22 L72 39 L62 56 L42 56 L32 39 Z" fill="none" stroke="#1E1B4B" stroke-width="6.5" stroke-linejoin="round"/>
+            <!-- Hexagonal Key 2 (Lower Right Key forming Q body) -->
+            <path d="M58 48 L78 48 L88 65 L78 82 L58 82 L48 65 Z" fill="none" stroke="#38BDF8" stroke-width="6.5" stroke-linejoin="round"/>
+            <!-- Connecting Velocity Stroke / Q-Tail -->
+            <path d="M74 78 L92 92" stroke="#1E1B4B" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>

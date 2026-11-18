@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#0D0E12"/>
+  
+            <!-- Top Keycap Facet -->
+            <path d="M32 24 H78 C84 24 90 30 90 36 V72 C90 80 82 86 74 86 H32 C24 86 18 80 18 72 V36 C18 30 24 24 32 24 Z" 
+                  fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Prism Light Edge Refraction -->
+            <path d="M48 40 H68 C72 40 76 44 76 48 V64 C76 68 72 72 68 72 H48 C44 72 40 68 40 64 V48 C40 44 44 40 48 40 Z" 
+                  fill="#C7D2FE" fill-opacity="0.25" stroke="#C7D2FE" stroke-width="4.5"/>
+            <!-- Prismatic Tail Ray -->
+            <path d="M70 70 L90 90" stroke="#C7D2FE" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>

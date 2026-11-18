@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="28" fill="#000000"/>
+  
+            <!-- Outer Keycap Contour -->
+            <rect x="18" y="18" width="84" height="84" rx="20" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Inner Spherical Concave Dish -->
+            <circle cx="58" cy="58" r="24" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="120 20"/>
+            <!-- Tactile Ridge Tail -->
+            <path d="M72 72 L90 90" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+        
+</svg>

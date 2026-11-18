@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "project": {
+    "name": "NovaBoard GitHub Maintenance Automation",
+    "upstreamRepo": "Akshayykadam/PixelBoard",
+    "localDevBranch": "develop",
+    "maintenanceBranch": "maintenance/github-issues-integration",
+    "upstreamRemote": "upstream"
+  },
+  "ingestion": {
+    "issueLimit": 500,
+    "prLimit": 500,
+    "cacheDirectory": "github-maintenance/automation/cache"
+  },
+  "safetyPolicies": {
+    "blockUpstreamPush": true,
+    "requireCleanWorkingTree": true,
+    "enforceNonFastForwardMerge": true,
+    "requireVerificationBeforeIntegration": true
+  },
+  "classification": {
+    "highPriorityKeywords": ["crash", "bootloop", "fatal", "unusable", "rambler", "writing tools", "voice fails"],
+    "criticalKeywords": ["crash", "bootloop", "fatal", "cannot type"]
+  }
+}
