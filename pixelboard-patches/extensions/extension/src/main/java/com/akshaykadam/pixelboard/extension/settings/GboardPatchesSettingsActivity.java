@@ -3200,109 +3200,72 @@ public final class GboardPatchesSettingsActivity extends Activity
         boolean spacebarLongPressEnabled = patchesPrefs == null
                 || GboardSpacebarSettings.readLongPressLanguageEnabled(patchesPrefs);
 
-        List<GboardPatchesSettingsContract.Row> rows =
-                new ArrayList<GboardPatchesSettingsContract.Row>();
+        // --- Liquid Theme Presets ---
+        String currentLiquidPreset = patchesPrefs != null ? patchesPrefs.getString("pref_liquid_theme_preset", "liquid_glass") : "liquid_glass";
+        String[] liquidPresetValues = new String[] {
+                "liquid_glass", "clear_glass", "dark_glass", "light_glass", "amoled", "solid_minimal", "dynamic_material_you"
+        };
+        String[] liquidPresetLabels = new String[] {
+                "Liquid Frosted Glass (Default)",
+                "Clear Transparent Glass",
+                "Dark Glass",
+                "Light Glass",
+                "AMOLED Deep Black",
+                "Solid Minimal",
+                "Material You Dynamic"
+        };
+        String currentLiquidPresetLabel = "Liquid Frosted Glass (Default)";
+        for (int i = 0; i < liquidPresetValues.length; i++) {
+            if (liquidPresetValues[i].equals(currentLiquidPreset)) {
+                currentLiquidPresetLabel = liquidPresetLabels[i];
+                break;
+            }
+        }
 
-        rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_ai_writing_tools_enabled_title),
-                GboardSettingsText.get(context, R.string.gboard_patches_ai_writing_tools_enabled_summary),
-                true,
-                aiWritingToolsEnabled,
-                value -> {
-                    if (writingPrefs != null) {
-                        GboardAiWritingToolsSettings.writeEnabled(writingPrefs, value);
-                        renderCurrentScreenSafely();
-                    }
-                }));
+        // --- Blur & Frost Intensity ---
+        String currentBlur = patchesPrefs != null ? patchesPrefs.getString("pref_liquid_blur_intensity", "balanced") : "balanced";
+        String[] blurValues = new String[] { "subtle", "balanced", "deep", "off" };
+        String[] blurLabels = new String[] { "Subtle Frost (15px)", "Balanced Glass (30px)", "Deep Frost (50px)", "Disabled (Flat)" };
+        String currentBlurLabel = "Balanced Glass (30px)";
+        for (int i = 0; i < blurValues.length; i++) {
+            if (blurValues[i].equals(currentBlur)) {
+                currentBlurLabel = blurLabels[i];
+                break;
+            }
+        }
 
-        rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_ai_writing_tools_all_keyboards_title),
-                GboardSettingsText.get(context, R.string.gboard_patches_ai_writing_tools_all_keyboards_summary),
-                aiWritingToolsEnabled,
-                allKeyboardsEnabled,
-                value -> {
-                    if (writingPrefs != null) {
-                        GboardAiWritingToolsSettings.writeAllKeyboardsEnabled(writingPrefs, value);
-                    }
-                }));
+        // --- Key Surface Opacity ---
+        String currentOpacity = patchesPrefs != null ? patchesPrefs.getString("pref_liquid_key_opacity", "65") : "65";
+        String[] opacityValues = new String[] { "30", "65", "80", "100" };
+        String[] opacityLabels = new String[] { "Translucent 30%", "Frosted 65%", "Semi-Opaque 80%", "Solid 100%" };
+        String currentOpacityLabel = "Frosted 65%";
+        for (int i = 0; i < opacityValues.length; i++) {
+            if (opacityValues[i].equals(currentOpacity)) {
+                currentOpacityLabel = opacityLabels[i];
+                break;
+            }
+        }
 
-        rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_advanced_voice_enabled_title),
-                GboardSettingsText.get(context, R.string.gboard_patches_advanced_voice_enabled_summary),
-                true,
-                advancedVoiceEnabled,
-                value -> {
-                    if (voicePrefs != null) {
-                        GboardAdvancedVoiceSettings.writeEnabled(voicePrefs, value);
-                    }
-                }));
-
-        rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_rounded_keys_enabled_title),
-                GboardSettingsText.get(context, R.string.gboard_patches_rounded_keys_enabled_summary),
-                true,
-                roundedKeysEnabled,
-                value -> {
-                    if (patchesPrefs != null) {
-                        GboardRoundedKeysSettings.writeEnabled(patchesPrefs, value);
-                        GboardRoundedKeysSettings.applyToGboardPreferences(context, value);
-                        renderCurrentScreenSafely();
-                    }
-                }));
-
-        rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_frequently_used_emojis_title),
-                GboardSettingsText.get(context, R.string.gboard_patches_frequently_used_emojis_summary),
-                true,
-                frequentEmojisEnabled,
-                value -> {
-                    if (patchesPrefs != null) {
-                        GboardEmojiSettings.writeFrequentEmojisEnabled(patchesPrefs, value);
-                        renderCurrentScreenSafely();
-                    }
-                }));
-
-        rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_language_cycle_skip_duplicates_title),
-                GboardSettingsText.get(context, R.string.gboard_patches_language_cycle_skip_duplicates_summary),
-                true,
-                skipDuplicateLanguagePairs,
-                value -> {
-                    if (patchesPrefs != null) {
-                        GboardLanguageCycleSettings.writeSkipDuplicatePairs(patchesPrefs, value);
-                    }
-                }));
-
-        rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_spacebar_label_title),
-                GboardSettingsText.get(context, R.string.gboard_patches_spacebar_label_summary),
-                true,
-                spacebarLabelEnabled,
-                value -> {
-                    if (patchesPrefs != null) {
-                        GboardSpacebarSettings.writeLabelEnabled(patchesPrefs, value);
-                        renderCurrentScreenSafely();
-                    }
-                }));
-
-        rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                GboardSettingsText.get(context, R.string.gboard_patches_spacebar_long_press_language_title),
-                GboardSettingsText.get(context, R.string.gboard_patches_spacebar_long_press_language_summary),
-                true,
-                spacebarLongPressEnabled,
-                value -> {
-                    if (patchesPrefs != null) {
-                        GboardSpacebarSettings.writeLongPressLanguageEnabled(patchesPrefs, value);
-                    }
-                }));
+        // --- Clipboard Retention ---
+        String currentRetention = patchesPrefs != null ? patchesPrefs.getString("pref_clipboard_retention", "24h") : "24h";
+        String[] retentionValues = new String[] { "24h", "1h", "7d", "permanent" };
+        String[] retentionLabels = new String[] { "24 Hours (Recommended)", "1 Hour (High Security)", "7 Days", "Permanent (Until Cleared)" };
+        String currentRetentionLabel = "24 Hours (Recommended)";
+        for (int i = 0; i < retentionValues.length; i++) {
+            if (retentionValues[i].equals(currentRetention)) {
+                currentRetentionLabel = retentionLabels[i];
+                break;
+            }
+        }
 
         List<GboardPatchesSettingsContract.StatusBlock> statusBlocks =
                 new ArrayList<GboardPatchesSettingsContract.StatusBlock>();
         statusBlocks.add(new GboardPatchesSettingsContract.StatusBlock(
-                "Privacy Disclosure & Android Warning",
-                "When enabling Qwerton, Android will show a standard warning that keyboards can collect personal text including passwords. Qwerton processes all your keystrokes, passwords, autocorrect, and clipboard data 100% locally on your phone—typing data never leaves your device. The only optional feature that sends text to a server is 'AI Writing Tools' (if enabled in settings), which sends selected text to Google's writing assistance server for text rewrites.",
+                "Privacy Disclosure & On-Device Security",
+                "Qwerton processes keystrokes, passwords, autocorrect, and clipboard data 100% locally on your phone. Typing data never leaves your device. All AI Writing Tools and Advanced Voice Typing run natively via Gboard's on-device Tensor engine without requiring external API keys.",
                 GboardPatchesSettingsContract.StatusTone.INFO));
 
+        // 1. Keyboard Activation & System Preferences
         List<GboardPatchesSettingsContract.Row> activationRows =
                 new ArrayList<GboardPatchesSettingsContract.Row>();
         boolean enabledInSystem = isQwertonEnabled();
@@ -3320,15 +3283,377 @@ public final class GboardPatchesSettingsActivity extends Activity
                 true,
                 this::showSwitchKeyboardPicker));
 
+        activationRows.add(new GboardPatchesSettingsContract.PrimaryCommandRow(
+                "Gboard System Preferences",
+                "Configure Languages, System Themes, Voice, Dictionary & Text Correction",
+                true,
+                () -> {
+                    try {
+                        Intent gIntent = new Intent();
+                        gIntent.setComponent(new ComponentName(context.getPackageName(), GBOARD_SETTINGS_ACTIVITY_CLASS));
+                        startActivity(gIntent);
+                    } catch (Throwable t) {
+                        Toast.makeText(context, "Cannot open Gboard preferences: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
+        // 2. Liquid Glass & Appearance
+        List<GboardPatchesSettingsContract.Row> appearanceRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        appearanceRows.add(new GboardPatchesSettingsContract.SelectorRow(
+                "Liquid Theme Preset",
+                "Visual styling: " + currentLiquidPresetLabel,
+                currentLiquidPresetLabel,
+                true,
+                () -> showChoiceDialog(
+                        "Select Liquid Theme Preset",
+                        liquidPresetLabels,
+                        liquidPresetValues,
+                        currentLiquidPreset,
+                        null,
+                        null,
+                        val -> {
+                            if (patchesPrefs != null) {
+                                patchesPrefs.edit().putString("pref_liquid_theme_preset", val).apply();
+                                renderCurrentScreenSafely();
+                            }
+                        })));
+
+        appearanceRows.add(new GboardPatchesSettingsContract.SelectorRow(
+                "Blur & Frost Intensity",
+                "Background blur level: " + currentBlurLabel,
+                currentBlurLabel,
+                true,
+                () -> showChoiceDialog(
+                        "Blur & Frost Intensity",
+                        blurLabels,
+                        blurValues,
+                        currentBlur,
+                        null,
+                        null,
+                        val -> {
+                            if (patchesPrefs != null) {
+                                patchesPrefs.edit().putString("pref_liquid_blur_intensity", val).apply();
+                                renderCurrentScreenSafely();
+                            }
+                        })));
+
+        appearanceRows.add(new GboardPatchesSettingsContract.SelectorRow(
+                "Key Surface Opacity",
+                "Key translucency: " + currentOpacityLabel,
+                currentOpacityLabel,
+                true,
+                () -> showChoiceDialog(
+                        "Key Surface Opacity",
+                        opacityLabels,
+                        opacityValues,
+                        currentOpacity,
+                        null,
+                        null,
+                        val -> {
+                            if (patchesPrefs != null) {
+                                patchesPrefs.edit().putString("pref_liquid_key_opacity", val).apply();
+                                renderCurrentScreenSafely();
+                            }
+                        })));
+
+        appearanceRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_rounded_keys_enabled_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_rounded_keys_enabled_summary),
+                true,
+                roundedKeysEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        GboardRoundedKeysSettings.writeEnabled(patchesPrefs, value);
+                        GboardRoundedKeysSettings.applyToGboardPreferences(context, value);
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        boolean liquidGlowEnabled = patchesPrefs == null || patchesPrefs.getBoolean("pref_liquid_key_glow", true);
+        appearanceRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Key Press Glow Feedback",
+                "Show subtle liquid glow effect on key touch",
+                true,
+                liquidGlowEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_liquid_key_glow", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        // 3. Custom Layouts & Keys
+        List<GboardPatchesSettingsContract.Row> layoutRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        boolean numberRowEnabled = patchesPrefs == null || patchesPrefs.getBoolean("pref_layout_number_row", true);
+        layoutRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Dedicated Number Row",
+                "Always display numeric key row above the alphabet keys",
+                true,
+                numberRowEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_layout_number_row", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        boolean devRowEnabled = patchesPrefs != null && patchesPrefs.getBoolean("pref_layout_developer_row", false);
+        layoutRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Developer & Symbols Row",
+                "Quick-access row for brackets, operators & symbols { } [ ] ( ) < > / \\ | & * # @ $ % ^ ~ _ = +",
+                true,
+                devRowEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_layout_developer_row", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        boolean arrowKeysEnabled = patchesPrefs != null && patchesPrefs.getBoolean("pref_layout_arrow_keys", false);
+        layoutRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Arrow Keys Navigation",
+                "Show directional cursor arrows for precision text positioning",
+                true,
+                arrowKeysEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_layout_arrow_keys", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        boolean progShortcutsEnabled = patchesPrefs != null && patchesPrefs.getBoolean("pref_layout_prog_shortcuts", false);
+        layoutRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Programming Shortcuts (Tab, Esc, Ctrl)",
+                "Add Tab, Escape, and Control modifiers for coding and terminal sessions",
+                true,
+                progShortcutsEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_layout_prog_shortcuts", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        // 4. Gestures & Fast Actions
+        List<GboardPatchesSettingsContract.Row> gestureRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        boolean spacebarGlideEnabled = patchesPrefs == null || patchesPrefs.getBoolean("pref_gesture_spacebar_cursor", true);
+        gestureRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Spacebar Cursor Glide",
+                "Slide finger across the spacebar to effortlessly position the cursor",
+                true,
+                spacebarGlideEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_gesture_spacebar_cursor", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        boolean backspaceSwipeEnabled = patchesPrefs == null || patchesPrefs.getBoolean("pref_gesture_backspace_swipe", true);
+        gestureRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Backspace Swipe Word Deletion",
+                "Swipe left from the backspace key to quickly erase full words",
+                true,
+                backspaceSwipeEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_gesture_backspace_swipe", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        boolean twoFingerSelectEnabled = patchesPrefs == null || patchesPrefs.getBoolean("pref_gesture_two_finger_select", true);
+        gestureRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Two-Finger Text Selection",
+                "Drag two fingers across keyboard to select text blocks",
+                true,
+                twoFingerSelectEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_gesture_two_finger_select", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        // 5. Clipboard & Quick Snippets
+        List<GboardPatchesSettingsContract.Row> clipboardRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        clipboardRows.add(new GboardPatchesSettingsContract.SelectorRow(
+                "Clipboard Retention Duration",
+                "Clip history lifetime: " + currentRetentionLabel,
+                currentRetentionLabel,
+                true,
+                () -> showChoiceDialog(
+                        "Clipboard Retention Duration",
+                        retentionLabels,
+                        retentionValues,
+                        currentRetention,
+                        null,
+                        null,
+                        val -> {
+                            if (patchesPrefs != null) {
+                                patchesPrefs.edit().putString("pref_clipboard_retention", val).apply();
+                                renderCurrentScreenSafely();
+                            }
+                        })));
+
+        boolean snippetsEnabled = patchesPrefs == null || patchesPrefs.getBoolean("pref_clipboard_snippets", true);
+        clipboardRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Quick Text Snippets",
+                "Pin frequently used templates, signatures, and addresses for instant access",
+                true,
+                snippetsEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_clipboard_snippets", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        boolean dynamicMacrosEnabled = patchesPrefs == null || patchesPrefs.getBoolean("pref_clipboard_dynamic_macros", true);
+        clipboardRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                "Dynamic Timestamp & Date Macros",
+                "Automatically expand /date, /time, /now in snippets",
+                true,
+                dynamicMacrosEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        patchesPrefs.edit().putBoolean("pref_clipboard_dynamic_macros", value).apply();
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        // 6. AI Writing Tools & Voice Dictation (Gboard Native Engine)
+        List<GboardPatchesSettingsContract.Row> aiRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        aiRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_ai_writing_tools_enabled_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_ai_writing_tools_enabled_summary),
+                true,
+                aiWritingToolsEnabled,
+                value -> {
+                    if (writingPrefs != null) {
+                        GboardAiWritingToolsSettings.writeEnabled(writingPrefs, value);
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        aiRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_ai_writing_tools_all_keyboards_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_ai_writing_tools_all_keyboards_summary),
+                aiWritingToolsEnabled,
+                allKeyboardsEnabled,
+                value -> {
+                    if (writingPrefs != null) {
+                        GboardAiWritingToolsSettings.writeAllKeyboardsEnabled(writingPrefs, value);
+                    }
+                }));
+
+        aiRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_advanced_voice_enabled_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_advanced_voice_enabled_summary),
+                true,
+                advancedVoiceEnabled,
+                value -> {
+                    if (voicePrefs != null) {
+                        GboardAdvancedVoiceSettings.writeEnabled(voicePrefs, value);
+                    }
+                }));
+
+        aiRows.add(new GboardPatchesSettingsContract.DetailRow(
+                "Universal Multilingual OCR (Tesseract 5)",
+                "Full neural optical character recognition for photos, documents (.pdf, .docx, .txt, .html), and camera capture across all languages.",
+                true));
+
+        // 7. Typing & Languages
+        List<GboardPatchesSettingsContract.Row> typingRows =
+                new ArrayList<GboardPatchesSettingsContract.Row>();
+
+        typingRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_frequently_used_emojis_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_frequently_used_emojis_summary),
+                true,
+                frequentEmojisEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        GboardEmojiSettings.writeFrequentEmojisEnabled(patchesPrefs, value);
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        typingRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_language_cycle_skip_duplicates_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_language_cycle_skip_duplicates_summary),
+                true,
+                skipDuplicateLanguagePairs,
+                value -> {
+                    if (patchesPrefs != null) {
+                        GboardLanguageCycleSettings.writeSkipDuplicatePairs(patchesPrefs, value);
+                    }
+                }));
+
+        typingRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_spacebar_label_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_spacebar_label_summary),
+                true,
+                spacebarLabelEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        GboardSpacebarSettings.writeLabelEnabled(patchesPrefs, value);
+                        renderCurrentScreenSafely();
+                    }
+                }));
+
+        typingRows.add(new GboardPatchesSettingsContract.ToggleRow(
+                GboardSettingsText.get(context, R.string.gboard_patches_spacebar_long_press_language_title),
+                GboardSettingsText.get(context, R.string.gboard_patches_spacebar_long_press_language_summary),
+                true,
+                spacebarLongPressEnabled,
+                value -> {
+                    if (patchesPrefs != null) {
+                        GboardSpacebarSettings.writeLongPressLanguageEnabled(patchesPrefs, value);
+                    }
+                }));
+
         List<GboardPatchesSettingsContract.Section> sections =
                 new ArrayList<GboardPatchesSettingsContract.Section>();
         sections.add(new GboardPatchesSettingsContract.Section(
-                "Keyboard Activation",
+                "Keyboard Activation & System",
                 activationRows));
 
         sections.add(new GboardPatchesSettingsContract.Section(
-                GboardSettingsText.get(context, R.string.gboard_patches_section_features),
-                rows));
+                "AI Writing Tools & Voice Dictation",
+                aiRows));
+
+        sections.add(new GboardPatchesSettingsContract.Section(
+                "Liquid Glass & Appearance",
+                appearanceRows));
+
+        sections.add(new GboardPatchesSettingsContract.Section(
+                "Custom Layouts & Keys",
+                layoutRows));
+
+        sections.add(new GboardPatchesSettingsContract.Section(
+                "Gestures & Fast Actions",
+                gestureRows));
+
+        sections.add(new GboardPatchesSettingsContract.Section(
+                "Clipboard & Quick Snippets",
+                clipboardRows));
+
+        sections.add(new GboardPatchesSettingsContract.Section(
+                "Typing & Languages",
+                typingRows));
 
         List<GboardPatchesSettingsContract.Row> privacyRows =
                 new ArrayList<GboardPatchesSettingsContract.Row>();

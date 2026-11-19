@@ -37,6 +37,14 @@ public class UpdateClassesDex {
                 finalMap.put(cd.getType(), cd);
             }
         }
+        int addedCount = 0;
+        for (ClassDef cd : newDex.getClasses()) {
+            if (!finalMap.containsKey(cd.getType())) {
+                finalMap.put(cd.getType(), cd);
+                System.out.println("Added new class in classes.dex: " + cd.getType());
+                addedCount++;
+            }
+        }
 
         System.out.println("Total classes in classes.dex: " + finalMap.size() + " (replaced: " + replacedCount + ")");
         DexPool pool = new DexPool(opcodes);
