@@ -2,12 +2,18 @@ package com.akshaykadam.pixelboard.extension.settings;
 
 import android.content.Context;
 import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.pdf.PdfRenderer;
 import android.net.Uri;
 import android.os.Build;
+import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 import android.text.Html;
 import android.util.Log;
 import android.util.Xml;
+
+import com.akshaykadam.pixelboard.extension.ocr.UniversalOcrEngine;
 
 import org.xmlpull.v1.XmlPullParser;
 
@@ -59,6 +65,10 @@ public final class DocumentTextExtractor {
             }
             if (lowerName.endsWith(".html") || lowerName.endsWith(".htm") || lowerMime.contains("html")) {
                 return extractHtml(context, uri);
+            }
+            if (lowerName.endsWith(".png") || lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg")
+                    || lowerName.endsWith(".webp") || lowerName.endsWith(".bmp") || lowerMime.startsWith("image/")) {
+                return extractImage(context, uri);
             }
         } catch (Throwable error) {
             Log.w(TAG, "Specialized extraction failed for " + displayName + ", falling back to plain text", error);
@@ -195,8 +205,71 @@ public final class DocumentTextExtractor {
             return result;
         }
 
-        // If no text streams found (e.g. encrypted or bitmap-only), fall back to plain read
+        // If no text streams found (e.g. scanned PDF), try PdfRenderer + UniversalOcrEngine
+        try {
+            String ocrPdf = extractPdfViaRenderer(context, uri);
+            if (ocrPdf != null && !ocrPdf.trim().isEmpty()) {
+                return ocrPdf.trim();
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "PdfRenderer OCR fallback failed", t);
+        }
+
+        // If OCR also empty, fall back to plain read
         return extractPlainText(context, uri);
+    }
+
+    private static String extractPdfViaRenderer(Context context, Uri uri) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
+            return null;
+        }
+        try (ParcelFileDescriptor pfd = context.getContentResolver().openFileDescriptor(uri, "r")) {
+            if (pfd == null) return null;
+            try (PdfRenderer renderer = new PdfRenderer(pfd)) {
+                int pageCount = renderer.getPageCount();
+                if (pageCount <= 0) return null;
+                StringBuilder sb = new StringBuilder();
+                int maxPages = Math.min(pageCount, 20); // guard against huge docs
+                for (int i = 0; i < maxPages; i++) {
+                    try (PdfRenderer.Page page = renderer.openPage(i)) {
+                        int w = Math.min(page.getWidth() * 2, 2048);
+                        int h = Math.min(page.getHeight() * 2, 2048);
+                        Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+                        page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                        String pageText = UniversalOcrEngine.recognizeText(context, bmp, UniversalOcrEngine.DEFAULT_LANGUAGES);
+                        if (pageText != null && !pageText.trim().isEmpty()) {
+                            sb.append(pageText.trim()).append("\n\n");
+                        }
+                        bmp.recycle();
+                    }
+                }
+                return sb.toString().trim();
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed rendering PDF pages for OCR", t);
+            return null;
+        }
+    }
+
+    /**
+     * Extracts text from an image (photo, scan, screenshot) using UniversalOcrEngine.
+     */
+    private static String extractImage(Context context, Uri uri) throws IOException {
+        try (InputStream is = context.getContentResolver().openInputStream(uri)) {
+            if (is == null) {
+                throw new IOException("Failed opening image stream: " + uri);
+            }
+            Bitmap bmp = BitmapFactory.decodeStream(is);
+            if (bmp == null) {
+                throw new IOException("Failed decoding image bitmap from: " + uri);
+            }
+            try {
+                String text = UniversalOcrEngine.recognizeText(context, bmp, UniversalOcrEngine.DEFAULT_LANGUAGES);
+                return text != null ? text.trim() : "";
+            } finally {
+                bmp.recycle();
+            }
+        }
     }
 
     private static void parsePdfTextStream(byte[] streamBytes, StringBuilder out) {

@@ -159,7 +159,11 @@ public final class GboardPatchesSettingsActivity extends Activity
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "application/msword",
             "text/html",
-            "application/xhtml+xml"
+            "application/xhtml+xml",
+            "image/*",
+            "image/jpeg",
+            "image/png",
+            "image/webp"
     };
     private static final String DOCUMENT_PICKER_FAILED = "Unable to open file picker.";
     private static final String DOCUMENT_WRITE_FAILED = "Failed to export file.";
@@ -504,64 +508,7 @@ public final class GboardPatchesSettingsActivity extends Activity
             GboardPatchesSettingsContract.StringValueConsumer valueConsumer) {
         int checkedIndex = resolveCheckedIndex(values, currentValue);
         final Runnable[] pendingSelectionAction = new Runnable[1];
-        ListAdapter adapter = new ArrayAdapter<String>(this, 0, labels) {
-            @Override
-            public View getView(int position, View convertView, ViewGroup parent) {
-                AccessibleRow row;
-                RadioButton radio;
-                TextView label;
-                if (convertView instanceof AccessibleRow) {
-                    row = (AccessibleRow) convertView;
-                    radio = (RadioButton) row.getChildAt(0);
-                    label = (TextView) row.getChildAt(1);
-                } else {
-                    row = new AccessibleRow(getContext());
-                    row.setOrientation(LinearLayout.HORIZONTAL);
-                    row.setGravity(Gravity.CENTER_VERTICAL);
-                    row.setPadding(dp(20), dp(12), dp(20), dp(12));
-                    row.setMinimumHeight(dp(48));
-
-                    radio = new RadioButton(getContext());
-                    radio.setClickable(false);
-                    radio.setFocusable(false);
-                    row.describeAs(radio, RadioButton.class);
-                    ColorStateList radioTint = new ColorStateList(
-                            new int[][] {
-                                    new int[] { android.R.attr.state_checked },
-                                    new int[] { -android.R.attr.state_checked }
-                            },
-                            new int[] {
-                                    palette.accent,
-                                    blendAlpha(palette.textSecondary, 0.6f)
-                            });
-                    radio.setButtonTintList(radioTint);
-                    row.addView(radio, new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.WRAP_CONTENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT));
-
-                    label = new TextView(getContext());
-                    label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
-                    label.setTextColor(palette.textPrimary);
-                    label.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-                        label.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
-                    }
-                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                            0,
-                            ViewGroup.LayoutParams.WRAP_CONTENT,
-                            1f);
-                    lp.leftMargin = dp(16);
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-                        lp.setMarginStart(dp(16));
-                    }
-                    label.setLayoutParams(lp);
-                    row.addView(label);
-                }
-                label.setText(getItem(position));
-                radio.setChecked(position == checkedIndex);
-                return row;
-            }
-        };
+        ListAdapter adapter = new ChoiceDialogAdapter(this, labels, checkedIndex);
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setSingleChoiceItems(adapter, checkedIndex, (dialogInterface, which) -> {
@@ -1739,7 +1686,7 @@ public final class GboardPatchesSettingsActivity extends Activity
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
         footerVersionView = new TextView(this);
-        footerVersionView.setText("PixelBoard " + resolvePatchVersion());
+        footerVersionView.setText(QwertonPrivacyConfig.APP_NAME + " v" + QwertonPrivacyConfig.APP_VERSION + " • Developed by " + QwertonPrivacyConfig.DEVELOPER_NAME);
         footerVersionView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         footerVersionView.setTextColor(palette.textSecondary);
         footerVersionView.setGravity(Gravity.CENTER);
@@ -1759,20 +1706,7 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private String resolvePatchVersion() {
-        try {
-            if (BuildConfig.PATCH_VERSION != null && !BuildConfig.PATCH_VERSION.trim().isEmpty()) {
-                return BuildConfig.PATCH_VERSION.trim();
-            }
-        } catch (Throwable ignored) {
-        }
-        try {
-            PackageInfo packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
-            if (packageInfo != null && packageInfo.versionName != null) {
-                return packageInfo.versionName;
-            }
-        } catch (Throwable ignored) {
-        }
-        return "1.3.4";
+        return QwertonPrivacyConfig.APP_VERSION;
     }
 
     private View buildToolbar() {
@@ -3449,35 +3383,20 @@ public final class GboardPatchesSettingsActivity extends Activity
 
         aboutRows.add(new GboardPatchesSettingsContract.CommandRow(
                 QwertonPrivacyConfig.APP_NAME,
-                "Developed by " + QwertonPrivacyConfig.DEVELOPER_NAME,
+                "Next-Generation Keyboard • Developed by " + QwertonPrivacyConfig.DEVELOPER_NAME,
                 true,
-                () -> openExternalUrl(ABOUT_PATCH_REPOSITORY_URL),
+                () -> openExternalUrl(QwertonPrivacyConfig.WEBSITE_URL),
                 null,
                 appIcon));
 
-        String versionName = BuildConfig.PATCH_VERSION;
-        long versionCode = 1L;
-        try {
-            PackageInfo pInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-            if (pInfo.versionName != null) {
-                versionName = pInfo.versionName;
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                versionCode = pInfo.getLongVersionCode();
-            } else {
-                versionCode = pInfo.versionCode;
-            }
-        } catch (Throwable ignored) {
-        }
-
         aboutRows.add(new GboardPatchesSettingsContract.DetailRow(
                 "Version",
-                "Version " + versionName + " (Build " + versionCode + ")",
+                "v" + QwertonPrivacyConfig.APP_VERSION + " (Build " + QwertonPrivacyConfig.APP_BUILD + ") • Production Release",
                 true));
 
         aboutRows.add(new GboardPatchesSettingsContract.CommandRow(
-                "Developer Contact",
-                QwertonPrivacyConfig.CONTACT_EMAIL,
+                "Developer",
+                QwertonPrivacyConfig.DEVELOPER_NAME + " (" + QwertonPrivacyConfig.CONTACT_EMAIL + ")",
                 true,
                 () -> {
                     try {
@@ -3496,6 +3415,23 @@ public final class GboardPatchesSettingsActivity extends Activity
                         Toast.makeText(context, "Email copied: " + QwertonPrivacyConfig.CONTACT_EMAIL, Toast.LENGTH_SHORT).show();
                     }
                 }));
+
+        aboutRows.add(new GboardPatchesSettingsContract.DetailRow(
+                "Scanning & OCR Engine",
+                "Universal Multilingual OCR (Tesseract 5 Neural Engine)\nSupports English, Bengali, Hindi, Arabic, Spanish and all document formats (.pdf, .docx, .txt, .html, images)",
+                true));
+
+        aboutRows.add(new GboardPatchesSettingsContract.CommandRow(
+                "Official Website",
+                QwertonPrivacyConfig.WEBSITE_URL,
+                true,
+                () -> openExternalUrl(QwertonPrivacyConfig.WEBSITE_URL)));
+
+        aboutRows.add(new GboardPatchesSettingsContract.CommandRow(
+                "Source Repository",
+                QwertonPrivacyConfig.REPOSITORY_URL,
+                true,
+                () -> openExternalUrl(QwertonPrivacyConfig.REPOSITORY_URL)));
 
         sections.add(new GboardPatchesSettingsContract.Section(
                 GboardSettingsText.get(context,
@@ -4169,11 +4105,11 @@ public final class GboardPatchesSettingsActivity extends Activity
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         card.addView(categoryLabel, catParams);
 
-        // Main Title (e.g. "PixelBoard v1.3.4")
+        // Main Title (e.g. "Qwerton v1.0.1")
         TextView titleView = new TextView(this);
         String displayTitle = section.getTitle();
         if (displayTitle == null || displayTitle.isEmpty()) {
-            displayTitle = "PixelBoard v1.3.4";
+            displayTitle = QwertonPrivacyConfig.APP_NAME + " v" + QwertonPrivacyConfig.APP_VERSION;
         }
         titleView.setText(displayTitle);
         titleView.setTextColor(palette.textPrimary);
@@ -5131,6 +5067,72 @@ public final class GboardPatchesSettingsActivity extends Activity
 
     private int dp(float value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private final class ChoiceDialogAdapter extends ArrayAdapter<String> {
+        private final int checkedIndex;
+
+        ChoiceDialogAdapter(Context context, String[] labels, int checkedIndex) {
+            super(context, 0, labels);
+            this.checkedIndex = checkedIndex;
+        }
+
+        @Override
+        public View getView(int position, View convertView, ViewGroup parent) {
+            AccessibleRow row;
+            RadioButton radio;
+            TextView label;
+            if (convertView instanceof AccessibleRow) {
+                row = (AccessibleRow) convertView;
+                radio = (RadioButton) row.getChildAt(0);
+                label = (TextView) row.getChildAt(1);
+            } else {
+                row = new AccessibleRow(getContext());
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(dp(20), dp(12), dp(20), dp(12));
+                row.setMinimumHeight(dp(48));
+
+                radio = new RadioButton(getContext());
+                radio.setClickable(false);
+                radio.setFocusable(false);
+                row.describeAs(radio, RadioButton.class);
+                ColorStateList radioTint = new ColorStateList(
+                        new int[][] {
+                                new int[] { android.R.attr.state_checked },
+                                new int[] { -android.R.attr.state_checked }
+                        },
+                        new int[] {
+                                palette.accent,
+                                blendAlpha(palette.textSecondary, 0.6f)
+                        });
+                radio.setButtonTintList(radioTint);
+                row.addView(radio, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                label = new TextView(getContext());
+                label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+                label.setTextColor(palette.textPrimary);
+                label.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+                    label.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+                }
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        1f);
+                lp.leftMargin = dp(16);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+                    lp.setMarginStart(dp(16));
+                }
+                label.setLayoutParams(lp);
+                row.addView(label);
+            }
+            label.setText(getItem(position));
+            radio.setChecked(position == checkedIndex);
+            return row;
+        }
     }
 
     /**

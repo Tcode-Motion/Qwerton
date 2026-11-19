@@ -13,27 +13,51 @@ public final class GboardSettingsText {
     }
 
     public static String get(Context context, int resId) {
-        String stableText = resolveStableText(context, resId);
-        if (stableText != null) {
-            return stableText;
+        try {
+            String stableText = resolveStableText(context, resId);
+            if (stableText != null) {
+                return stableText;
+            }
+            if (context != null) {
+                return context.getString(resId);
+            }
+        } catch (Throwable ignored) {
         }
-        return requireContext(context).getString(resId);
+        return fallbackString(resId);
     }
 
     public static String format(Context context, int resId, Object... args) {
-        String stableText = resolveStableText(context, resId, args);
-        if (stableText != null) {
-            return stableText;
+        try {
+            String stableText = resolveStableText(context, resId, args);
+            if (stableText != null) {
+                return stableText;
+            }
+            if (context != null) {
+                return context.getString(resId, args);
+            }
+        } catch (Throwable ignored) {
         }
-        return requireContext(context).getString(resId, args);
+        return fallbackString(resId);
     }
 
     public static String quantity(Context context, int resId, int quantity) {
-        String stableQuantity = resolveStableQuantity(context, resId, quantity);
-        if (stableQuantity != null) {
-            return stableQuantity;
+        try {
+            String stableQuantity = resolveStableQuantity(context, resId, quantity);
+            if (stableQuantity != null) {
+                return stableQuantity;
+            }
+            if (context != null && context.getResources() != null) {
+                return context.getResources().getQuantityString(resId, quantity, quantity);
+            }
+        } catch (Throwable ignored) {
         }
-        return requireContext(context).getResources().getQuantityString(resId, quantity, quantity);
+        return String.valueOf(quantity);
+    }
+
+    private static String fallbackString(int resId) {
+        if (resId == 0x7f030070) return "Back";
+        if (resId == 0x7f03005b) return "Settings";
+        return "";
     }
 
     static String resolveStableTextForTesting(int resId, String languageTag, Object... args) {
