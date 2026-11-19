@@ -84,7 +84,8 @@ adb install -r output\PixelBoard.apk
 
 All project documentation is organized in `docs/`:
 
-1. [Project Overview & Dashboard](file:///c:/Users/Tanmoy/OneDrive/Documents/kyeboard%20ai/02-MY-KEYBOARD/docs/PROJECT-OVERVIEW.md)
+1. [Installation & Sideload Guide (Compatibility & Steps)](file:///c:/Users/Tanmoy/OneDrive/Documents/kyeboard%20ai/02-MY-KEYBOARD/docs/INSTALL.md)
+2. [Project Overview & Dashboard](file:///c:/Users/Tanmoy/OneDrive/Documents/kyeboard%20ai/02-MY-KEYBOARD/docs/PROJECT-OVERVIEW.md)
 2. [System Architecture & Data Flows](file:///c:/Users/Tanmoy/OneDrive/Documents/kyeboard%20ai/02-MY-KEYBOARD/docs/ARCHITECTURE.md)
 3. [Original Repository Reverse Engineering Report](file:///c:/Users/Tanmoy/OneDrive/Documents/kyeboard%20ai/02-MY-KEYBOARD/docs/ORIGINAL-REPOSITORY-ANALYSIS.md)
 4. [Feature Inventory & Matrix](file:///c:/Users/Tanmoy/OneDrive/Documents/kyeboard%20ai/02-MY-KEYBOARD/docs/FEATURE-INVENTORY.md)

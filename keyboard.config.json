@@ -25,6 +25,16 @@
     "developerName": "T Code Motion",
     "contactEmail": "tcodemotion@gmail.com"
   },
+  "buildOptimization": {
+    "stripDensities": ["ldpi", "mdpi", "tvdpi"],
+    "stripTenorBaseAssets": true,
+    "keepThemeCount": 5,
+    "forbiddenSplits": [
+      "split_brella_feature_split.apk",
+      "split_tenoranimation_feature_split.apk"
+    ],
+    "sizeNote": "arm64-v8a ML runtime + resources.arsc baseline is ~55-80MB. 20MB is architecturally impossible with Gboard 18.x engine."
+  },
   "patches": {
     "packageRename": {
       "enabled": true,

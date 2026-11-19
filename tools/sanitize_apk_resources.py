@@ -104,6 +104,34 @@ def resolve_target_resource_paths(input_apk, aapt2_path):
         print(f"⚠️ Warning: Could not resolve dynamic resource paths: {e}")
         return set()
 
+FORBIDDEN_SPLIT_NAMES = {
+    'split_brella_feature_split.apk',
+    'split_tenoranimation_feature_split.apk',
+}
+
+STRIP_DENSITY_PREFIXES = (
+    'res/drawable-ldpi',
+    'res/drawable-mdpi',
+    'res/drawable-tvdpi',
+    'res/mipmap-mdpi',
+    'res/mipmap-ldpi',
+)
+
+STRIP_ASSET_EXACT = {
+    'assets/dexopt/baseline.prof',
+    'assets/interstitial_background_bubbles.gif',
+    'assets/interstitial_foreground_beaker.gif',
+    'assets/no_suggestions_background_ghost.gif',
+    'assets/oscillating_ghost.gif',
+}
+
+def should_strip_entry(filename):
+    if filename in STRIP_ASSET_EXACT:
+        return True
+    if any(filename.startswith(p) for p in STRIP_DENSITY_PREFIXES):
+        return True
+    return False
+
 def sanitize_apk(target_apk, input_apk, keystore_path, ks_alias="qwerton", ks_pass="qwerton"):
     if not os.path.isfile(target_apk):
         print(f"Target APK does not exist: {target_apk}")
@@ -154,29 +182,35 @@ def sanitize_apk(target_apk, input_apk, keystore_path, ks_alias="qwerton", ks_pa
         if os.path.isdir(sdir):
             split_apks.extend(glob.glob(os.path.join(sdir, '*.apk')))
     
-    # Remove self and input_apk from candidates
-    split_apks = [os.path.abspath(p) for p in split_apks if os.path.abspath(p) not in (os.path.abspath(input_apk), os.path.abspath(target_apk))]
+    # Remove self, input_apk, and forbidden splits
+    split_apks = [os.path.abspath(p) for p in split_apks 
+                  if os.path.abspath(p) not in (os.path.abspath(input_apk), os.path.abspath(target_apk))
+                  and os.path.basename(p) not in FORBIDDEN_SPLIT_NAMES
+                  and os.path.basename(p).startswith('split_config.')]
 
     for split_path in sorted(set(split_apks)):
         try:
             with zipfile.ZipFile(split_path, 'r') as zsplit:
                 for item in zsplit.infolist():
-                    if item.filename.startswith('res/') and item.filename not in out_names:
+                    if item.filename.startswith('res/') and item.filename not in out_names and not should_strip_entry(item.filename):
                         split_entries_to_inject[item.filename] = zsplit.read(item.filename)
         except Exception as e:
             print(f"⚠️ Warning: Could not inspect split APK {split_path}: {e}")
 
-    if not entries_to_restore and not split_entries_to_inject:
-        print("✅ All stock XML resources and split assets in APK are already pristine.")
+    with zipfile.ZipFile(target_apk, 'r') as zout_check:
+        has_items_to_strip = any(should_strip_entry(item.filename) for item in zout_check.infolist())
+
+    if not entries_to_restore and not split_entries_to_inject and not has_items_to_strip:
+        print("✅ All stock XML resources, split assets, and size optimizations are already pristine.")
         return
 
-    print(f"🔧 Restoring {len(entries_to_restore)} pristine stock XML resource(s) and injecting {len(split_entries_to_inject)} split asset(s)...")
+    print(f"🔧 Restoring {len(entries_to_restore)} XML(s), injecting {len(split_entries_to_inject)} split asset(s), stripping size waste...")
     temp_apk = target_apk + ".tmp.apk"
     aligned_apk = target_apk + ".aligned.apk"
 
     with zipfile.ZipFile(target_apk, 'r') as zout, zipfile.ZipFile(temp_apk, 'w') as znew:
         for item in zout.infolist():
-            if item.filename.startswith('assets/dexopt/baseline.prof'):
+            if should_strip_entry(item.filename):
                 continue
             if item.filename.endswith('.so'):
                 item.compress_type = zipfile.ZIP_STORED
@@ -186,7 +220,8 @@ def sanitize_apk(target_apk, input_apk, keystore_path, ks_alias="qwerton", ks_pa
                 znew.writestr(item, zout.read(item.filename))
 
         for filename, data in split_entries_to_inject.items():
-            znew.writestr(filename, data)
+            if not should_strip_entry(filename):
+                znew.writestr(filename, data)
 
     zipalign = find_sdk_tool('zipalign')
     apksigner = find_sdk_tool('apksigner')

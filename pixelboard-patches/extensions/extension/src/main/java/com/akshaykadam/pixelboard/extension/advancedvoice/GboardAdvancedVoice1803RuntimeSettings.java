@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.util.Log;
 
 import java.lang.reflect.Method;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import com.akshaykadam.pixelboard.extension.settings.GboardPatchesSettings;
@@ -27,7 +28,17 @@ public final class GboardAdvancedVoice1803RuntimeSettings {
     public static boolean isEnabled() {
         try {
             Boolean override = enabledOverrideForTest;
-            return override != null ? override.booleanValue() : snapshot().enabled;
+            if (override != null) {
+                return override.booleanValue();
+            }
+            if (!snapshot().enabled) {
+                return false;
+            }
+            Locale activeLocale = activeInputLocale();
+            if (activeLocale != null && !RamblerSupportedLocales.isSupported(activeLocale)) {
+                return false;
+            }
+            return true;
         } catch (Throwable ignored) {
             return false;
         }
@@ -40,12 +51,57 @@ public final class GboardAdvancedVoice1803RuntimeSettings {
     public static GboardVoiceInputMode effectiveMode() {
         Boolean enabledOverride = enabledOverrideForTest;
         if (enabledOverride != null) {
-            boolean enabled = enabledOverride != null
-                    ? enabledOverride.booleanValue()
-                    : GboardAdvancedVoiceSettings.DEFAULT_ENABLED;
-            return enabled ? GboardVoiceInputMode.ADVANCED : GboardVoiceInputMode.STANDARD;
+            boolean enabled = enabledOverride.booleanValue();
+            if (!enabled) {
+                return GboardVoiceInputMode.STANDARD;
+            }
+            Locale activeLocale = activeInputLocale();
+            if (activeLocale != null && !RamblerSupportedLocales.isSupported(activeLocale)) {
+                return GboardVoiceInputMode.STANDARD;
+            }
+            return GboardVoiceInputMode.ADVANCED;
         }
-        return snapshot().effectiveMode;
+        Snapshot currentSnapshot = snapshot();
+        if (!currentSnapshot.enabled) {
+            return GboardVoiceInputMode.STANDARD;
+        }
+        Locale activeLocale = activeInputLocale();
+        if (activeLocale != null && !RamblerSupportedLocales.isSupported(activeLocale)) {
+            return GboardVoiceInputMode.STANDARD;
+        }
+        return currentSnapshot.effectiveMode;
+    }
+
+    public static Locale activeInputLocale() {
+        try {
+            Context context = resolveContext();
+            if (context == null) {
+                return null;
+            }
+            android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager)
+                            context.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm == null) {
+                return null;
+            }
+            android.view.inputmethod.InputMethodSubtype subtype = imm.getCurrentInputMethodSubtype();
+            if (subtype == null) {
+                return null;
+            }
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+                String languageTag = subtype.getLanguageTag();
+                if (languageTag != null && !languageTag.isEmpty()) {
+                    return Locale.forLanguageTag(languageTag);
+                }
+            }
+            String localeStr = subtype.getLocale();
+            if (localeStr != null && !localeStr.isEmpty()) {
+                String normalized = localeStr.replace('_', '-');
+                return Locale.forLanguageTag(normalized);
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
     }
 
     public static boolean isZhTwPunctuationInterventionEnabled() {

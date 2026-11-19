@@ -153,6 +153,14 @@ public final class GboardPatchesSettingsActivity extends Activity
     private static final String ABOUT_PATCH_REPOSITORY_URL =
             "https://github.com/Tcode-Motion/Qwerton";
     private static final String DOCUMENT_TYPE_FALLBACK = "text/plain";
+    private static final String[] DEFAULT_DOCUMENT_MIME_TYPES = new String[] {
+            "text/plain",
+            "application/pdf",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/msword",
+            "text/html",
+            "application/xhtml+xml"
+    };
     private static final String DOCUMENT_PICKER_FAILED = "Unable to open file picker.";
     private static final String DOCUMENT_WRITE_FAILED = "Failed to export file.";
     private static final String DOCUMENT_READ_FAILED = "Failed to import file.";
@@ -1590,18 +1598,7 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private String readTextDocument(Uri uri) throws java.io.IOException {
-        try (InputStream inputStream = getContentResolver().openInputStream(uri)) {
-            if (inputStream == null) {
-                throw new java.io.IOException("Content resolver returned null input stream.");
-            }
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            byte[] buffer = new byte[4096];
-            int read;
-            while ((read = inputStream.read(buffer)) >= 0) {
-                outputStream.write(buffer, 0, read);
-            }
-            return outputStream.toString(StandardCharsets.UTF_8.name());
-        }
+        return DocumentTextExtractor.extract(this, uri, getContentResolver().getType(uri));
     }
 
     private static String normalizeMimeType(String mimeType) {
@@ -1612,7 +1609,7 @@ public final class GboardPatchesSettingsActivity extends Activity
 
     private static String[] normalizeMimeTypes(String[] mimeTypes) {
         if (mimeTypes == null || mimeTypes.length == 0) {
-            return new String[] { DOCUMENT_TYPE_FALLBACK };
+            return DEFAULT_DOCUMENT_MIME_TYPES.clone();
         }
         List<String> normalized = new ArrayList<String>();
         for (String mimeType : mimeTypes) {
@@ -1621,7 +1618,7 @@ public final class GboardPatchesSettingsActivity extends Activity
             }
         }
         if (normalized.isEmpty()) {
-            normalized.add(DOCUMENT_TYPE_FALLBACK);
+            return DEFAULT_DOCUMENT_MIME_TYPES.clone();
         }
         return normalized.toArray(new String[0]);
     }

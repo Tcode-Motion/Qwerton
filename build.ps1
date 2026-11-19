@@ -176,14 +176,31 @@ if (-not (Test-Path $InputApk)) {
 # 6b. Automatically Fuse Split APK Resources if present
 $SplitsDir = "input\splits"
 $FusedApk = "input\fused_gboard.apk"
+$ForbiddenSplits = @("split_brella_feature_split.apk", "split_tenoranimation_feature_split.apk")
+
 if ((Test-Path $SplitsDir) -and (Get-ChildItem "$SplitsDir\*.apk" -ErrorAction SilentlyContinue)) {
     Write-Host "`n=== Pre-Fusing Split APK Resources (Density drawables & Shift key) ===" -ForegroundColor Yellow
+    $AllowedSplitsDir = "input\allowed-splits"
+    if (Test-Path $AllowedSplitsDir) { Remove-Item -Recurse -Force $AllowedSplitsDir }
+    New-Item -ItemType Directory -Path $AllowedSplitsDir | Out-Null
+
+    Get-ChildItem "$SplitsDir\*.apk" | ForEach-Object {
+        if ($ForbiddenSplits -notcontains $_.Name -and $_.Name.StartsWith("split_config.")) {
+            Write-Host "  -> Including split: $($_.Name)" -ForegroundColor Cyan
+            Copy-Item $_.FullName -Destination $AllowedSplitsDir
+        } else {
+            Write-Host "  -> Excluding large feature split ($($_.Length / 1MB | ForEach-Object {'{0:N1}' -f $_}) MB): $($_.Name)" -ForegroundColor DarkGray
+        }
+    }
+
     if (-not (Test-Path "tools\com\keyboard\qwerton\tools\FuseApkSplits.class")) {
         Write-Host "Compiling FuseApkSplits..." -ForegroundColor White
         & javac -encoding UTF-8 -cp "tools\patcher.jar" -d tools tools\FuseApkSplits.java
     }
-    Write-Host "Running FuseApkSplits..." -ForegroundColor White
-    & $JavaBin -cp "tools\patcher.jar;tools" com.keyboard.qwerton.tools.FuseApkSplits "$InputApk" "$SplitsDir" "$FusedApk"
+    Write-Host "Running FuseApkSplits on safe density splits..." -ForegroundColor White
+    & $JavaBin -cp "tools\patcher.jar;tools" com.keyboard.qwerton.tools.FuseApkSplits "$InputApk" "$AllowedSplitsDir" "$FusedApk"
+    if (Test-Path $AllowedSplitsDir) { Remove-Item -Recurse -Force $AllowedSplitsDir }
+
     if ((Test-Path $FusedApk) -and ((Get-Item $FusedApk).Length -gt 1000000)) {
         Write-Host "[OK] Using unified fused APK: $FusedApk" -ForegroundColor Green
         $InputApk = $FusedApk
