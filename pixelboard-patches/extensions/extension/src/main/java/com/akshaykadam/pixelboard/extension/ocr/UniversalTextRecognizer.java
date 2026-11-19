@@ -6,6 +6,8 @@ import android.graphics.Point;
 import android.graphics.Rect;
 import android.util.Log;
 
+import java.io.Closeable;
+import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -20,11 +22,23 @@ import java.util.concurrent.Executors;
  * When stock ML Kit fails or returns 0 text blocks (e.g. for non-Latin scripts such as
  * Bengali, Hindi, Arabic), it falls back seamlessly to the on-device UniversalOcrEngine.
  */
-public final class UniversalTextRecognizer {
+public class UniversalTextRecognizer implements Closeable {
     private static final String TAG = "UniversalTextRecognizer";
     private static final Executor sBackgroundExecutor = Executors.newSingleThreadExecutor();
 
-    private UniversalTextRecognizer() {
+    private final Object stockRecognizer;
+    private final Context context;
+
+    public UniversalTextRecognizer(Object stockRecognizer) {
+        this.stockRecognizer = stockRecognizer;
+        this.context = resolveApplicationContext();
+    }
+
+    /**
+     * Factory method invoked from bytecode inside Ljoq;->a().
+     */
+    public static java.lang.Object wrap(java.lang.Object stock) {
+        return java.util.Optional.of(new UniversalTextRecognizer(stock));
     }
 
     private static Context resolveApplicationContext() {
@@ -39,47 +53,50 @@ public final class UniversalTextRecognizer {
     }
 
     /**
-     * Intercepts Laait.b(Laahs) and returns a Task<Text> (mek).
+     * ML Kit process(InputImage) implementation: b(Laahs;) -> Lmek;
      */
-    public static Object process(final Object recognizer, final Object inputImage) {
+    public java.lang.Object b(java.lang.Object inputImage) {
         final Bitmap bmp = extractBitmap(inputImage);
-        final Context context = resolveApplicationContext();
+        final Class<?> taskClass;
         final Class<?> mepClass;
         try {
-            mepClass = Class.forName("mep");
+            taskClass = Class.forName("Lmek;");
+            mepClass = Class.forName("Lmep;");
         } catch (ClassNotFoundException e) {
-            Log.e(TAG, "Failed finding ML Kit mep task class", e);
-            return callStockJf(recognizer, inputImage);
+            Log.e(TAG, "Failed finding ML Kit task classes", e);
+            return callStockProcess(inputImage);
         }
 
         // If no stock recognizer, or if bitmap extraction failed, run fallback or stock
-        if (recognizer == null || bmp == null) {
-            return runDirectOcrTask(bmp, context, mepClass);
+        if (stockRecognizer == null || bmp == null) {
+            return runDirectOcrTask(bmp, mepClass);
         }
 
         try {
-            // First call stock recognizer (jf) to see if it can handle Latin text
-            final Object stockTask = callStockJf(recognizer, inputImage);
+            // First run stock process to see if it catches Latin text
+            final Object stockTask = callStockProcess(inputImage);
             if (stockTask == null) {
-                return runDirectOcrTask(bmp, context, mepClass);
+                return runDirectOcrTask(bmp, mepClass);
             }
 
             // Create a bridge task completion source (Lmep)
             final Object bridgeMep = mepClass.getDeclaredConstructor().newInstance();
             final Method mepSetResult = mepClass.getMethod("q", Object.class);
 
+            // Add completion listener to stock task
+            // task.a(Executor, OnCompleteListener) or inspect result
             sBackgroundExecutor.execute(new Runnable() {
                 @Override
                 public void run() {
                     try {
-                        // Wait a short time for stock task to complete
+                        // Wait a short time for stock task
                         Method isComplete = stockTask.getClass().getMethod("g");
                         Method isSuccessful = stockTask.getClass().getMethod("f");
                         Method getResult = stockTask.getClass().getMethod("e");
 
                         int waitCount = 0;
-                        while (waitCount < 40 && !((Boolean) isComplete.invoke(stockTask))) {
-                            Thread.sleep(25);
+                        while (waitCount < 60 && !((Boolean) isComplete.invoke(stockTask))) {
+                            Thread.sleep(50);
                             waitCount++;
                         }
 
@@ -89,7 +106,7 @@ public final class UniversalTextRecognizer {
                                 Method getBlocks = resultText.getClass().getMethod("a");
                                 List<?> blocks = (List<?>) getBlocks.invoke(resultText);
                                 if (blocks != null && !blocks.isEmpty()) {
-                                    // Stock ML Kit succeeded and found text!
+                                    // Stock succeeded and found text!
                                     Log.d(TAG, "Stock ML Kit successfully recognized " + blocks.size() + " blocks");
                                     mepSetResult.invoke(bridgeMep, resultText);
                                     return;
@@ -97,15 +114,15 @@ public final class UniversalTextRecognizer {
                             }
                         }
 
-                        // Stock returned empty or failed -> Run Universal OCR (Bengali/Hindi/Arabic/etc.)
+                        // Stock returned empty or failed -> Run Universal OCR
                         Log.i(TAG, "Stock ML Kit found no text. Running Universal OCR engine (Bengali/Hindi/Arabic/etc.)...");
-                        Object fallbackText = buildMlkitTextFromOcr(bmp, context);
+                        Object fallbackText = buildMlkitTextFromOcr(bmp);
                         mepSetResult.invoke(bridgeMep, fallbackText);
 
                     } catch (Throwable t) {
                         Log.w(TAG, "Error in OCR execution bridge", t);
                         try {
-                            Object fallbackText = buildMlkitTextFromOcr(bmp, context);
+                            Object fallbackText = buildMlkitTextFromOcr(bmp);
                             mepSetResult.invoke(bridgeMep, fallbackText);
                         } catch (Throwable ignored) {
                         }
@@ -117,40 +134,22 @@ public final class UniversalTextRecognizer {
 
         } catch (Throwable t) {
             Log.e(TAG, "Failed hooking stock process", t);
-            return runDirectOcrTask(bmp, context, mepClass);
+            return runDirectOcrTask(bmp, mepClass);
         }
     }
 
-    private static Object callStockJf(Object recognizer, Object inputImage) {
-        if (recognizer == null || inputImage == null) return null;
+    private Object callStockProcess(Object inputImage) {
+        if (stockRecognizer == null) return null;
         try {
-            Method m = null;
-            for (Method method : recognizer.getClass().getMethods()) {
-                if ("jf".equals(method.getName()) && method.getParameterTypes().length == 1) {
-                    m = method;
-                    break;
-                }
-            }
-            if (m == null) {
-                for (Method method : recognizer.getClass().getDeclaredMethods()) {
-                    if ("jf".equals(method.getName()) && method.getParameterTypes().length == 1) {
-                        m = method;
-                        break;
-                    }
-                }
-            }
-            if (m != null) {
-                m.setAccessible(true);
-                return m.invoke(recognizer, inputImage);
-            }
-            return null;
+            Method m = stockRecognizer.getClass().getMethod("b", inputImage.getClass());
+            return m.invoke(stockRecognizer, inputImage);
         } catch (Throwable t) {
-            Log.w(TAG, "Stock jf call failed", t);
+            Log.w(TAG, "Stock process call failed", t);
             return null;
         }
     }
 
-    private static Object runDirectOcrTask(final Bitmap bmp, final Context context, final Class<?> mepClass) {
+    private Object runDirectOcrTask(final Bitmap bmp, final Class<?> mepClass) {
         try {
             final Object mep = mepClass.getDeclaredConstructor().newInstance();
             final Method mepSetResult = mepClass.getMethod("q", Object.class);
@@ -158,7 +157,7 @@ public final class UniversalTextRecognizer {
                 @Override
                 public void run() {
                     try {
-                        Object text = buildMlkitTextFromOcr(bmp, context);
+                        Object text = buildMlkitTextFromOcr(bmp);
                         mepSetResult.invoke(mep, text);
                     } catch (Throwable t) {
                         Log.e(TAG, "Failed running direct OCR task", t);
@@ -172,7 +171,7 @@ public final class UniversalTextRecognizer {
         }
     }
 
-    private static Bitmap extractBitmap(Object inputImage) {
+    private Bitmap extractBitmap(Object inputImage) {
         if (inputImage == null) return null;
         try {
             Field f = inputImage.getClass().getDeclaredField("a");
@@ -184,7 +183,7 @@ public final class UniversalTextRecognizer {
         }
     }
 
-    private static Object buildMlkitTextFromOcr(Bitmap bmp, Context context) {
+    private Object buildMlkitTextFromOcr(Bitmap bmp) {
         if (bmp == null || context == null) {
             return createEmptyMlkitText();
         }
@@ -196,10 +195,10 @@ public final class UniversalTextRecognizer {
                 return createEmptyMlkitText();
             }
 
-            Class<?> elementClass = Class.forName("aahx");
-            Class<?> lineClass = Class.forName("aahw");
-            Class<?> blockClass = Class.forName("aahy");
-            Class<?> textClass = Class.forName("aaem");
+            Class<?> elementClass = Class.forName("Laahx;");
+            Class<?> lineClass = Class.forName("Laahw;");
+            Class<?> blockClass = Class.forName("Laahy;");
+            Class<?> textClass = Class.forName("Laaem;");
 
             Constructor<?> elemCtor = elementClass.getDeclaredConstructor(
                     String.class, Rect.class, List.class, String.class);
@@ -256,9 +255,9 @@ public final class UniversalTextRecognizer {
         }
     }
 
-    private static Object createEmptyMlkitText() {
+    private Object createEmptyMlkitText() {
         try {
-            Class<?> textClass = Class.forName("aaem");
+            Class<?> textClass = Class.forName("Laaem;");
             Constructor<?> textCtor = textClass.getDeclaredConstructor(List.class);
             textCtor.setAccessible(true);
             return textCtor.newInstance(Collections.emptyList());
@@ -267,4 +266,12 @@ public final class UniversalTextRecognizer {
             return null;
         }
     }
+
+    @Override
+    public void close() throws IOException {
+        if (stockRecognizer instanceof Closeable) {
+            ((Closeable) stockRecognizer).close();
+        }
+    }
 }
+

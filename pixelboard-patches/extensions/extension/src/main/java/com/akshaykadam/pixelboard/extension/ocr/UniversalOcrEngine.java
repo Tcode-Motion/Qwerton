@@ -24,7 +24,7 @@ import java.util.List;
  */
 public final class UniversalOcrEngine {
     private static final String TAG = "UniversalOcrEngine";
-    public static final String DEFAULT_LANGUAGES = "ben+hin+ara+eng+spa";
+    public static final String DEFAULT_LANGUAGES = "ben+hin+ara+eng";
 
     private static volatile boolean sInitialized = false;
 
@@ -100,7 +100,7 @@ public final class UniversalOcrEngine {
                 tessDir.mkdirs();
             }
 
-            String[] bundledModels = new String[]{"ben.traineddata", "hin.traineddata", "ara.traineddata", "eng.traineddata", "spa.traineddata"};
+            String[] bundledModels = new String[]{"ben.traineddata", "hin.traineddata", "ara.traineddata", "eng.traineddata"};
             for (String modelName : bundledModels) {
                 File targetFile = new File(tessDir, modelName);
                 if (!targetFile.exists() || targetFile.length() == 0) {
@@ -309,3 +309,4 @@ public final class UniversalOcrEngine {
         }
     }
 }
+
